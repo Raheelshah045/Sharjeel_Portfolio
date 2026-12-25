@@ -556,7 +556,7 @@ export default function Home() {
               />
               <div className="education-list">
                 <article className="education-item" aria-label="Bachelor's degree in Mechanical">
-                  <span className="education-logo education-logo-text" aria-label="SIMT logo"><strong>SIMT</strong><small>Karachi</small></span>
+                  <span className="education-logo"><Image src="/assets/simt-logo.jpg" alt="SIMT logo" width={58} height={58} sizes="58px" /></span>
                   <div>
                     <span className="education-date">2021 — DECEMBER 2025 · GRADE B-</span>
                     <h3>Bachelor&apos;s Degree — BS Mechanical</h3>
