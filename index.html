@@ -159,7 +159,10 @@
       justify-content: center;
       text-align: center;
       padding: 80px 6% 60px;
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse at 16% 18%, rgba(151, 157, 104, .20), transparent 38%),
+        radial-gradient(ellipse at 84% 78%, rgba(177, 169, 119, .18), transparent 42%),
+        linear-gradient(135deg, #f3f1e6 0%, #e9ebdc 48%, #f4f0e5 100%);
       position: relative;
       overflow: hidden
     }
@@ -168,7 +171,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(circle, rgba(13, 148, 136, .07) 1px, transparent 1px);
+      background-image: radial-gradient(circle, rgba(105, 113, 69, .11) 1px, transparent 1px);
       background-size: 38px 38px;
       animation: bgshift 22s linear infinite;
       pointer-events: none
