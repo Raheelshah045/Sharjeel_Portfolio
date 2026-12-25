@@ -385,8 +385,10 @@ export default function Home() {
                 <a className="button button-primary" href="#experience">
                   Explore my experience <ArrowUpRight size={17} />
                 </a>
-                <a className="text-link hero-email-link" href="mailto:sharjeelshah0342@gmail.com" aria-label="Get in touch by email — opens your email app">
-                  Get in touch <Mail size={16} /><span className="email-action-hint">Opens your email app</span>
+                <a className="hero-email-cta" href="mailto:sharjeelshah0342@gmail.com" aria-label="Get in touch by email">
+                  <Mail size={17} strokeWidth={1.8} />
+                  <span>Get in touch</span>
+                  <ArrowUpRight className="hero-email-arrow" size={15} strokeWidth={2} />
                 </a>
               </motion.div>
 
