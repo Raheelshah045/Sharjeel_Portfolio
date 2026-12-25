@@ -181,7 +181,7 @@ function DigitalGlobe() {
     if (!canvas || !ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const points: {x:number;y:number;z:number}[] = [];
-    const count = 760;
+    const count = 7600;
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i=0;i<count;i++) {
       const y=1-(i/(count-1))*2, r=Math.sqrt(1-y*y), a=golden*i;
@@ -215,12 +215,13 @@ function DigitalGlobe() {
         const a=projected[Math.floor(from*(count-1))],b=projected[Math.floor(to*(count-1))];
         if(a.z<-.18||b.z<-.18)return;
         const lift=13+(i%3)*7;
+        const routeColor=i%9===0?"rgba(255,91,77,.78)":i%5===0?"rgba(255,157,75,.78)":"rgba(93,139,255,.52)";
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-lift,b.x,b.y);
-        ctx.strokeStyle="rgba(93,139,255,.52)";ctx.lineWidth=.85;ctx.stroke();
+        ctx.strokeStyle=routeColor;ctx.lineWidth=i%9===0||i%5===0?1.05:.85;ctx.stroke();
         const t=reduced ? 0.55 : ((time*.00034+i*.13)%1);
         const px=(1-t)*(1-t)*a.x+2*(1-t)*t*((a.x+b.x)/2)+t*t*b.x;
         const py=(1-t)*(1-t)*a.y+2*(1-t)*t*((a.y+b.y)/2-lift)+t*t*b.y;
-        ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fillStyle="#9eb5ff";ctx.fill();
+        ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fillStyle=i%9===0?"#ff6256":i%5===0?"#ffad63":"#9eb5ff";ctx.fill();
       });
       projected.forEach(p=>{
         if(p.z<-.12)return;
