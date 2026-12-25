@@ -350,19 +350,25 @@ export default function Home() {
         </section>
 
         <section className="intro-band" id="about">
-          <div className="intro-band-inner">
-            <span className="eyebrow">A little about me</span>
-            <div className="intro-statement">
-              <p>
-                Good support is more than fixing an issue. It&apos;s about understanding the
-                system, communicating clearly and making sure people can get back to work.
+          <div className="content-wrap about-layout">
+            <div className="about-heading">
+              <span className="eyebrow">A little about me</span>
+              <h2>Technology should make work <span>easier.</span></h2>
+            </div>
+            <div className="about-copy">
+              <p className="about-lead">
+                Good support is more than fixing an issue. It starts with understanding
+                the system, listening to the people using it and finding a practical way forward.
               </p>
-              <div className="intro-aside">
-                <span className="aside-line" />
-                <p>
-                  My experience spans product support, field engineering and technical
-                  operations — with a practical, people-first approach.
-                </p>
+              <p className="about-detail">
+                My experience spans product support, field engineering and technical
+                operations. I enjoy working close to both the technology and the people
+                who rely on it — keeping communication clear and solutions useful.
+              </p>
+              <div className="about-principles" aria-label="Working principles">
+                <span>Understand the issue</span>
+                <span>Resolve with clarity</span>
+                <span>Improve the experience</span>
               </div>
             </div>
           </div>
@@ -433,28 +439,30 @@ export default function Home() {
               title="A practical mix of skills."
               note="From diagnosing a device on-site to supporting enterprise products, these are the capabilities I bring to the work."
             />
-            <div className="skills-grid">
+            <div className="expertise-list">
               {skillGroups.map((group, index) => {
                 const Icon = group.icon;
                 return (
                   <motion.article
-                    className="skill-card"
+                    className="expertise-row"
                     key={group.number}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
                     variants={reveal}
-                    transition={{ duration: 0.5, delay: index * 0.06 }}
+                    transition={{ duration: 0.45, delay: index * 0.04 }}
                   >
-                    <div className="skill-card-top">
-                      <span className="skill-number">{group.number}</span>
-                      <span className="skill-icon"><Icon size={21} strokeWidth={1.6} /></span>
+                    <span className="expertise-number">{group.number}</span>
+                    <div className="expertise-main">
+                      <div className="expertise-title">
+                        <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+                        <h3>{group.title}</h3>
+                      </div>
+                      <p>{group.intro}</p>
                     </div>
-                    <h3>{group.title}</h3>
-                    <p>{group.intro}</p>
-                    <div className="skill-list">
-                      {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
-                    </div>
+                    <ul className="expertise-skills">
+                      {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                    </ul>
                   </motion.article>
                 );
               })}
