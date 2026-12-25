@@ -488,7 +488,9 @@ export default function Home() {
                   </div>
                 </article>
                 <article className="education-item" aria-label="Master's degree in Islamic Studies">
-                  <span className="education-icon"><GraduationCap size={22} /></span>
+                  <span className="education-logo">
+                    <Image src="/assets/images.jpg" alt="Tanzeemul Madaris Pakistan logo" width={52} height={52} />
+                  </span>
                   <div>
                     <span className="education-date">APRIL 2023 — MARCH 2025 · GRADE B</span>
                     <h3>Master&apos;s Degree — Islamic Studies</h3>
