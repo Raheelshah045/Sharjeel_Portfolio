@@ -98,6 +98,8 @@ button { font: inherit; }
   letter-spacing: -.085em;
 }
 .hero h1 span { color: #91a4ff; }
+.hero-role { min-height: 32px; margin-top: 16px; color: #aab8ff; font-size: clamp(16px, 1.7vw, 21px); font-weight: 650; letter-spacing: -.025em; }
+.hero-role span { display: inline-block; }
 .hero-description { max-width: 520px; margin: 28px 0 0; color: #b8bec8; font-size: 16px; line-height: 1.8; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 27px; margin-top: 34px; }
 .button {
@@ -281,6 +283,7 @@ button { font: inherit; }
   .hero-inner { grid-template-columns: 1fr; gap: 48px; }
   .availability { margin-bottom: 31px; font-size: 9px; }
   .hero h1 { max-width: 570px; font-size: clamp(58px,13vw,82px); }
+  .hero-role { min-height: 29px; margin-top: 13px; font-size: 17px; }
   .hero-description { max-width: 540px; font-size: 14px; }
   .hero-footnote { margin-top: 42px; }
   .hero-visual { min-height: 350px; max-width: 500px; width: 100%; }
