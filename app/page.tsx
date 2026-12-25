@@ -181,13 +181,13 @@ function DigitalGlobe() {
     if (!canvas || !ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const points: {x:number;y:number;z:number}[] = [];
-    const count = 360;
+    const count = 760;
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i=0;i<count;i++) {
       const y=1-(i/(count-1))*2, r=Math.sqrt(1-y*y), a=golden*i;
       points.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r});
     }
-    const routes=[[.12,.38],[.38,.67],[.67,.86],[.22,.79],[.08,.91],[.48,.94]];
+    const routes=[[.12,.38],[.38,.67],[.67,.86],[.22,.79],[.08,.91],[.48,.94],[.17,.73],[.31,.88],[.55,.96],[.04,.61],[.27,.58],[.72,.93]];
     let rotation=-.32, tilt=-.12, dragging=false, lastX=0, lastY=0, frame=0;
     let width=0,height=0,dpr=1,pointer={x:-1000,y:-1000};
     const resize=()=>{
@@ -205,7 +205,7 @@ function DigitalGlobe() {
     };
     const draw=(time:number)=>{
       ctx.clearRect(0,0,width,height);
-      const radius=Math.min(width*.34,height*.43,116),cx=width*.49,cy=height*.52;
+      const radius=Math.min(width*.47,height*.52,172),cx=width*.49,cy=height*.52;
       if(!dragging&&!reduced) rotation+=.0017;
       const projected=points.map(p=>project(p,radius,cx,cy));
       ctx.strokeStyle="rgba(115,151,255,.10)";ctx.lineWidth=.7;ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.stroke();
@@ -217,7 +217,7 @@ function DigitalGlobe() {
         const lift=13+(i%3)*7;
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-lift,b.x,b.y);
         ctx.strokeStyle="rgba(93,139,255,.42)";ctx.lineWidth=.9;ctx.stroke();
-        const t=reduced ? 0.55 : ((time*.00012+i*.19)%1);
+        const t=reduced ? 0.55 : ((time*.00034+i*.13)%1);
         const px=(1-t)*(1-t)*a.x+2*(1-t)*t*((a.x+b.x)/2)+t*t*b.x;
         const py=(1-t)*(1-t)*a.y+2*(1-t)*t*((a.y+b.y)/2-lift)+t*t*b.y;
         ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fillStyle="#9eb5ff";ctx.fill();
