@@ -1,0 +1,535 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Check,
+  ChevronDown,
+  Command,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Menu,
+  MonitorCog,
+  Network,
+  RadioTower,
+  Wrench,
+  X,
+} from "lucide-react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+} from "react-icons/fa6";
+
+const experience = [
+  {
+    company: "PsychPlus",
+    role: "IT Product Support Specialist",
+    period: "Dec 2026 — Present",
+    location: "Karachi, Pakistan",
+    logo: "/psychplus_logo.jpg",
+    kind: "current",
+    description:
+      "Product support focused on helping teams keep their technology and day-to-day operations running smoothly.",
+    tags: ["Product support", "Issue resolution", "IT operations"],
+  },
+  {
+    company: "Wavetec",
+    role: "Team Lead Support Engineer",
+    period: "Jan 2024 — Dec 2026",
+    location: "Pakistan · On-site",
+    logo: "/assets/logo.png",
+    kind: "previous",
+    description:
+      "Technical support and support engineering leadership across enterprise technology environments.",
+    tags: ["Technical support", "Team coordination", "Enterprise systems"],
+  },
+  {
+    company: "Wavetec",
+    role: "Field Operations Engineer",
+    period: "Jun 2022 — Jan 2024",
+    location: "Karachi, Pakistan · On-site",
+    logo: "/assets/logo.png",
+    kind: "previous",
+    description:
+      "Field operations and on-site technical support for deployed technology and customer environments.",
+    tags: ["Field operations", "Hardware support", "Troubleshooting"],
+  },
+  {
+    company: "Razi Sons Pvt Ltd",
+    role: "IT Assistant",
+    period: "May 2021 — May 2022",
+    location: "Karachi, Pakistan · On-site",
+    logo: "/assets/image.png",
+    kind: "previous",
+    description: "IT support responsibilities across everyday business technology needs.",
+    tags: ["IT support", "Systems", "User assistance"],
+  },
+];
+
+const skillGroups = [
+  {
+    number: "01",
+    title: "Product & technical support",
+    intro: "Keeping business-critical technology reliable and usable.",
+    icon: MonitorCog,
+    skills: [
+      "Enterprise IT Support",
+      "Product Support",
+      "Troubleshooting",
+      "System Configuration",
+      "Cash Deposit Machines",
+      "SNBC Devices",
+      "QA & Testing",
+      "Enterprise Solutions",
+    ],
+  },
+  {
+    number: "02",
+    title: "Infrastructure & field operations",
+    intro: "Hands-on support across devices, networks and infrastructure.",
+    icon: Network,
+    skills: [
+      "LAN Networking",
+      "CCTV Installation",
+      "Hardware Diagnostics",
+      "Software Installation",
+      "Preventive Maintenance",
+      "System Administration",
+    ],
+  },
+  {
+    number: "03",
+    title: "Creative & communication",
+    intro: "Turning information into clear, useful communication.",
+    icon: RadioTower,
+    skills: [
+      "Graphic Design",
+      "Video Editing",
+      "Documentary Production",
+      "Voiceover Recording",
+      "Content Writing",
+      "Presentation Design",
+    ],
+  },
+  {
+    number: "04",
+    title: "Office & productivity",
+    intro: "Organising information and supporting everyday workflows.",
+    icon: BriefcaseBusiness,
+    skills: [
+      "MS Word",
+      "MS Excel",
+      "MS PowerPoint",
+      "Data Entry",
+      "Data Management",
+      "Customer Service",
+    ],
+  },
+];
+
+const socials = [
+  {
+    label: "LinkedIn",
+    detail: "Professional profile",
+    href: "https://www.linkedin.com/in/sharjeel-jamal-020a4a221/",
+    color: "#0A66C2",
+    icon: FaLinkedinIn,
+  },
+  {
+    label: "WhatsApp",
+    detail: "Start a conversation",
+    href: "https://wa.me/923162415960",
+    color: "#25D366",
+    icon: FaWhatsapp,
+  },
+  {
+    label: "Instagram",
+    detail: "@sharjeel034",
+    href: "https://www.instagram.com/sharjeel034",
+    color: "#D62976",
+    icon: FaInstagram,
+  },
+  {
+    label: "Facebook",
+    detail: "Sharjeel Shah",
+    href: "https://www.facebook.com/sharjeel.shah.174303",
+    color: "#0866FF",
+    icon: FaFacebookF,
+  },
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 22 },
+  visible: { opacity: 1, y: 0 },
+};
+
+function SectionIntro({
+  eyebrow,
+  title,
+  note,
+}: {
+  eyebrow: string;
+  title: string;
+  note?: string;
+}) {
+  return (
+    <div className="section-intro">
+      <span className="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      {note && <p>{note}</p>}
+    </div>
+  );
+}
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Sharjeel Jamal home">
+          <span className="brand-mark">SJ</span>
+          <span className="brand-name">Sharjeel Jamal<span className="brand-dot">.</span></span>
+        </a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+        <nav id="primary-navigation" className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
+          {[
+            ["About", "#about", "about"],
+            ["Experience", "#experience", "experience"],
+            ["Expertise", "#expertise", "expertise"],
+            ["Education", "#education", "education"],
+          ].map(([label, href, id]) => (
+            <a
+              key={id}
+              href={href}
+              className={activeSection === id ? "nav-link active" : "nav-link"}
+              onClick={closeMenu}
+            >
+              {label}
+            </a>
+          ))}
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>
+            Let&apos;s connect <ArrowUpRight size={15} />
+          </a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section className="hero" id="home">
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-orbit orbit-one" aria-hidden="true" />
+          <div className="hero-orbit orbit-two" aria-hidden="true" />
+          <div className="hero-inner">
+            <motion.div
+              className="hero-copy"
+              initial="hidden"
+              animate="visible"
+              variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+            >
+              <motion.div className="availability" variants={reveal}>
+                <span className="availability-dot" />
+                IT PRODUCT SUPPORT · KARACHI, PAKISTAN
+              </motion.div>
+              <motion.p className="hero-kicker" variants={reveal}>Technology should just work.</motion.p>
+              <motion.h1 variants={reveal}>
+                I keep systems <span>moving.</span>
+              </motion.h1>
+              <motion.p className="hero-description" variants={reveal}>
+                I&apos;m Sharjeel — an IT product support professional working across enterprise
+                technology, field operations and the people who depend on them.
+              </motion.p>
+              <motion.div className="hero-actions" variants={reveal}>
+                <a className="button button-primary" href="#experience">
+                  Explore my experience <ArrowUpRight size={17} />
+                </a>
+                <a className="text-link" href="mailto:sharjeelshah0342@gmail.com">
+                  Get in touch <ArrowDownRight size={17} />
+                </a>
+              </motion.div>
+              <motion.div className="hero-footnote" variants={reveal}>
+                <span><MapPin size={14} /> Karachi, Pakistan</span>
+                <span className="footnote-separator" />
+                <span>Support · Operations · Technology</span>
+              </motion.div>
+            </motion.div>
+
+            <motion.aside
+              className="hero-visual"
+              initial={{ opacity: 0, y: 28, rotate: 2 }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              aria-label="Technology operations visual"
+            >
+              <div className="visual-topline">
+                <span>FIELD NOTES / 001</span>
+                <span>TECH SUPPORT</span>
+              </div>
+              <div className="visual-main">
+                <div className="visual-ring ring-a" />
+                <div className="visual-ring ring-b" />
+                <div className="visual-cross cross-a" />
+                <div className="visual-cross cross-b" />
+                <div className="visual-core">
+                  <Command size={34} strokeWidth={1.35} />
+                </div>
+                <span className="orbit-label label-a">SYSTEMS</span>
+                <span className="orbit-label label-b">PEOPLE</span>
+                <span className="orbit-label label-c">SOLUTIONS</span>
+              </div>
+              <div className="visual-bottom">
+                <div>
+                  <span className="visual-caption">MY APPROACH</span>
+                  <strong>Understand. Resolve. Improve.</strong>
+                </div>
+                <span className="visual-index">01 — 04</span>
+              </div>
+            </motion.aside>
+          </div>
+          <a className="scroll-cue" href="#about"><span /> Scroll to explore</a>
+        </section>
+
+        <section className="intro-band" id="about">
+          <div className="intro-band-inner">
+            <span className="eyebrow">A little about me</span>
+            <div className="intro-statement">
+              <p>
+                Good support is more than fixing an issue. It&apos;s about understanding the
+                system, communicating clearly and making sure people can get back to work.
+              </p>
+              <div className="intro-aside">
+                <span className="aside-line" />
+                <p>
+                  My experience spans product support, field engineering and technical
+                  operations — with a practical, people-first approach.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="experience-section section-pad" id="experience">
+          <div className="content-wrap">
+            <SectionIntro
+              eyebrow="The journey so far / 01"
+              title="Experience that works in the real world."
+              note="A career built around supporting technology where it matters — in products, on-site environments and everyday operations."
+            />
+            <div className="experience-list">
+              {experience.map((item, index) => (
+                <motion.article
+                  className="experience-item"
+                  key={item.role}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.18 }}
+                  variants={reveal}
+                  transition={{ duration: 0.55, delay: index * 0.04 }}
+                >
+                  <div className="experience-index">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <span className={item.kind === "current" ? "timeline-dot current" : "timeline-dot"} />
+                  </div>
+                  <div className="experience-card">
+                    <div className="company-lockup">
+                      <div className="company-logo">
+                        <Image
+                          src={item.logo}
+                          alt={item.company + " logo"}
+                          width={112}
+                          height={58}
+                          sizes="112px"
+                          className="company-logo-image"
+                        />
+                      </div>
+                      <div className="company-copy">
+                        <span className={item.kind === "current" ? "role-status is-current" : "role-status"}>
+                          {item.kind === "current" ? "CURRENT ROLE" : "PREVIOUS ROLE"}
+                        </span>
+                        <h3>{item.role}</h3>
+                        <p>{item.company} <span>·</span> {item.location}</p>
+                      </div>
+                    </div>
+                    <div className="experience-detail">
+                      <span className="period">{item.period}</span>
+                      <p>{item.description}</p>
+                      <div className="tag-row">
+                        {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                      </div>
+                    </div>
+                    <ArrowUpRight className="experience-arrow" size={19} />
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="expertise-section section-pad" id="expertise">
+          <div className="content-wrap">
+            <SectionIntro
+              eyebrow="What I bring / 02"
+              title="A practical mix of skills."
+              note="From diagnosing a device on-site to supporting enterprise products, these are the capabilities I bring to the work."
+            />
+            <div className="skills-grid">
+              {skillGroups.map((group, index) => {
+                const Icon = group.icon;
+                return (
+                  <motion.article
+                    className="skill-card"
+                    key={group.number}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.15 }}
+                    variants={reveal}
+                    transition={{ duration: 0.5, delay: index * 0.06 }}
+                  >
+                    <div className="skill-card-top">
+                      <span className="skill-number">{group.number}</span>
+                      <span className="skill-icon"><Icon size={21} strokeWidth={1.6} /></span>
+                    </div>
+                    <h3>{group.title}</h3>
+                    <p>{group.intro}</p>
+                    <div className="skill-list">
+                      {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="education-section section-pad" id="education">
+          <div className="content-wrap education-layout">
+            <div>
+              <SectionIntro
+                eyebrow="Learning / 03"
+                title="Education & credentials."
+                note="A foundation shaped by technical study, continued learning and communication."
+              />
+              <div className="education-list">
+                <article className="education-item">
+                  <span className="education-icon"><GraduationCap size={22} /></span>
+                  <div>
+                    <span className="education-date">2021 — DECEMBER 2025 · GRADE B-</span>
+                    <h3>Bachelor&apos;s Degree — BS Mechanical</h3>
+                    <p>Sindh Institute of Management & Technology (SIMT), Karachi</p>
+                  </div>
+                </article>
+                <article className="education-item">
+                  <span className="education-icon"><GraduationCap size={22} /></span>
+                  <div>
+                    <span className="education-date">APRIL 2023 — MARCH 2025 · GRADE B</span>
+                    <h3>Master&apos;s Degree — Islamic Studies</h3>
+                    <p>Tanzeemul Madaris Pakistan</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <aside className="credentials-panel">
+              <span className="eyebrow">Additional learning</span>
+              <div className="credential">
+                <span className="credential-mark"><Check size={16} /></span>
+                <div>
+                  <strong>Graphic Design & Video Editing</strong>
+                  <p>DigiSkills · Online</p>
+                </div>
+              </div>
+              <div className="credential">
+                <span className="credential-mark"><Check size={16} /></span>
+                <div>
+                  <strong>English Language Certificate</strong>
+                  <p>Suffa English Language Center · 2019</p>
+                </div>
+              </div>
+              <div className="credentials-note">
+                <Wrench size={17} />
+                <span>Always learning. Always improving the way technology is supported.</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <div className="contact-glow" aria-hidden="true" />
+          <div className="content-wrap contact-inner">
+            <div className="contact-copy">
+              <span className="eyebrow">Have something in mind?</span>
+              <h2>Let&apos;s make technology <span>work better.</span></h2>
+              <p>
+                For professional opportunities, collaboration or a conversation about
+                technology and support, feel free to reach out.
+              </p>
+              <a className="contact-email" href="mailto:sharjeelshah0342@gmail.com">
+                <Mail size={17} /> sharjeelshah0342@gmail.com <ArrowUpRight size={16} />
+              </a>
+            </div>
+            <div className="social-panel">
+              <span className="social-panel-label">FIND ME AROUND THE WEB</span>
+              {socials.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link"
+                    key={social.label}
+                    style={{ "--social-color": social.color } as React.CSSProperties}
+                  >
+                    <span className="social-icon"><Icon size={17} /></span>
+                    <span className="social-text"><strong>{social.label}</strong><small>{social.detail}</small></span>
+                    <ArrowUpRight className="social-arrow" size={17} />
+                  </a>
+                );
+              })}
+              <div className="contact-location"><MapPin size={15} /> Korangi #4, Karachi, Pakistan</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <a className="footer-brand" href="#home">SJ<span>.</span></a>
+        <p>© {new Date().getFullYear()} Sharjeel Jamal. Built with care.</p>
+        <a className="back-top" href="#home">Back to top <ChevronDown size={15} /></a>
+      </footer>
+    </>
+  );
+}
