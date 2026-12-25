@@ -214,7 +214,7 @@ function DigitalGlobe() {
       routes.forEach(([from,to],i)=>{
         const a=projected[Math.floor(from*(count-1))],b=projected[Math.floor(to*(count-1))];
         if(a.z<-.18||b.z<-.18)return;
-        const lift=13+(i%3)*7;
+        const lift=30+(i%3)*11;
         const routeColor=i%9===0?"rgba(255,91,77,.78)":i%5===0?"rgba(255,157,75,.78)":"rgba(93,139,255,.52)";
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-lift,b.x,b.y);
         ctx.strokeStyle=routeColor;ctx.lineWidth=i%9===0||i%5===0?1.05:.85;ctx.stroke();
