@@ -701,3 +701,30 @@ button { font: inherit; }
   .about-principles span,.company-logo-image,.expertise-row,.expertise-skills li,
   .education-item,.contact-copy .contact-email,.contact-section .social-link { transition:none; }
 }
+
+
+/* Interactive digital globe — replaces redundant section numbering. */
+.experience-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(28px,6vw,82px);align-items:center;margin-bottom:46px}
+.experience-heading .section-intro{margin:0}
+.experience-heading .section-intro h2{max-width:620px}
+.digital-globe{position:relative;min-height:250px;overflow:hidden;border-radius:13px;border:1px solid rgba(134,157,221,.2);background:radial-gradient(ellipse at 50% 48%,rgba(54,86,183,.23),transparent 55%),linear-gradient(145deg,#1b2334,#111722);box-shadow:0 18px 48px rgba(24,34,60,.13);touch-action:pan-y}
+.digital-globe:before,.digital-globe:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(130,155,224,.08);border-radius:50%}
+.digital-globe:before{width:300px;height:300px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.digital-globe:after{width:390px;height:390px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.digital-globe canvas{position:absolute;inset:24px 0 22px;width:100%;height:calc(100% - 46px);cursor:grab}
+.digital-globe canvas:active{cursor:grabbing}
+.globe-topline,.globe-footer{position:absolute;z-index:2;left:17px;right:17px;display:flex;justify-content:space-between;color:#8d9ab4;font-size:8px;font-weight:800;letter-spacing:.13em;pointer-events:none}
+.globe-topline{top:15px}
+.globe-footer{bottom:13px;color:#77849d;font-size:7px}
+.globe-live{display:inline-flex;align-items:center;gap:6px}
+.globe-live i{width:5px;height:5px;border-radius:50%;background:#65d6a1;box-shadow:0 0 0 4px rgba(101,214,161,.12)}
+.experience-list{border-top:1px solid var(--line)}
+.experience-item{grid-template-columns:minmax(0,1fr)}
+.experience-card{padding-left:4px;padding-right:4px}
+.expertise-row{grid-template-columns:minmax(220px,.78fr) minmax(0,1.22fr)}
+.education-logo-text{flex-direction:column;gap:0;color:#283a92}
+.education-logo-text strong{font:900 18px/1 var(--font-display);letter-spacing:-.08em}
+.education-logo-text small{margin-top:3px;color:#8b3340;font-size:7px;font-weight:800;letter-spacing:.08em}
+@media(max-width:900px){.experience-heading{grid-template-columns:minmax(0,1fr) 280px;gap:26px}.expertise-row{grid-template-columns:minmax(180px,.85fr) minmax(0,1.15fr)}}
+@media(max-width:760px){.experience-heading{grid-template-columns:1fr;gap:24px;margin-bottom:35px}.digital-globe{min-height:230px;max-width:100%}.experience-item{grid-template-columns:1fr}.experience-card{padding:14px 4px}.expertise-row{grid-template-columns:minmax(0,1fr);gap:12px}.expertise-main>p{margin-left:30px}.expertise-skills{grid-column:1;padding-left:30px}}
+@media(prefers-reduced-motion:reduce){.digital-globe canvas{cursor:default}}

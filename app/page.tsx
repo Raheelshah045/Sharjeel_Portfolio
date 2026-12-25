@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -76,7 +76,6 @@ const experience = [
 
 const skillGroups = [
   {
-    number: "01",
     title: "Product & technical support",
     intro: "Keeping business-critical technology reliable and usable.",
     icon: MonitorCog,
@@ -92,7 +91,6 @@ const skillGroups = [
     ],
   },
   {
-    number: "02",
     title: "Infrastructure & field operations",
     intro: "Hands-on support across devices, networks and infrastructure.",
     icon: Network,
@@ -106,7 +104,6 @@ const skillGroups = [
     ],
   },
   {
-    number: "03",
     title: "Creative & communication",
     intro: "Turning information into clear, useful communication.",
     icon: RadioTower,
@@ -120,7 +117,6 @@ const skillGroups = [
     ],
   },
   {
-    number: "04",
     title: "Office & productivity",
     intro: "Organising information and supporting everyday workflows.",
     icon: BriefcaseBusiness,
@@ -176,6 +172,89 @@ const heroRoles = [
   "IT Product Support Specialist",
   "Technical Support Engineer",
 ];
+
+
+function DigitalGlobe() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const points: {x:number;y:number;z:number}[] = [];
+    const count = 360;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i=0;i<count;i++) {
+      const y=1-(i/(count-1))*2, r=Math.sqrt(1-y*y), a=golden*i;
+      points.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r});
+    }
+    const routes=[[.12,.38],[.38,.67],[.67,.86],[.22,.79],[.08,.91],[.48,.94]];
+    let rotation=-.32, tilt=-.12, dragging=false, lastX=0, lastY=0, frame=0;
+    let width=0,height=0,dpr=1,pointer={x:-1000,y:-1000};
+    const resize=()=>{
+      const rect=canvas.getBoundingClientRect(); width=Math.max(1,rect.width); height=Math.max(1,rect.height);
+      dpr=Math.min(window.devicePixelRatio||1,2); canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    };
+    resize();
+    const observer=new ResizeObserver(resize); observer.observe(canvas);
+    const project=(p:{x:number;y:number;z:number},radius:number,cx:number,cy:number)=>{
+      const co=Math.cos(rotation),si=Math.sin(rotation),x=p.x*co-p.z*si,z=p.x*si+p.z*co;
+      const ct=Math.cos(tilt),st=Math.sin(tilt),y=p.y*ct-z*st,depth=p.y*st+z*ct;
+      const scale=2.8/(2.8-depth*.42);
+      return {x:cx+x*radius*scale,y:cy+y*radius*scale,z:depth};
+    };
+    const draw=(time:number)=>{
+      ctx.clearRect(0,0,width,height);
+      const radius=Math.min(width*.34,height*.43,116),cx=width*.49,cy=height*.52;
+      if(!dragging&&!reduced) rotation+=.0017;
+      const projected=points.map(p=>project(p,radius,cx,cy));
+      ctx.strokeStyle="rgba(115,151,255,.10)";ctx.lineWidth=.7;ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle="rgba(124,153,255,.13)";ctx.lineWidth=.65;ctx.beginPath();
+      ctx.ellipse(cx,cy,radius,radius*.34,0,0,Math.PI*2);ctx.ellipse(cx,cy,radius*.66,radius,0,0,Math.PI*2);ctx.stroke();
+      routes.forEach(([from,to],i)=>{
+        const a=projected[Math.floor(from*(count-1))],b=projected[Math.floor(to*(count-1))];
+        if(a.z<-.18||b.z<-.18)return;
+        const lift=13+(i%3)*7;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-lift,b.x,b.y);
+        ctx.strokeStyle="rgba(93,139,255,.42)";ctx.lineWidth=.9;ctx.stroke();
+        const t=reduced?.55:((time*.00012+i*.19)%1);
+        const px=(1-t)*(1-t)*a.x+2*(1-t)*t*((a.x+b.x)/2)+t*t*b.x;
+        const py=(1-t)*(1-t)*a.y+2*(1-t)*t*((a.y+b.y)/2-lift)+t*t*b.y;
+        ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fillStyle="#9eb5ff";ctx.fill();
+      });
+      projected.forEach(p=>{
+        if(p.z<-.12)return;
+        const dx=pointer.x-p.x,dy=pointer.y-p.y,hover=dx*dx+dy*dy<95;
+        const alpha=.25+Math.max(0,p.z)*.68;
+        ctx.beginPath();ctx.arc(p.x,p.y,hover?2.2:.8+Math.max(0,p.z)*.75,0,Math.PI*2);
+        ctx.fillStyle=hover?"#fff":"rgba(139,169,255,"+alpha+")";ctx.fill();
+        if(hover){ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);ctx.strokeStyle="rgba(146,174,255,.45)";ctx.stroke();}
+      });
+      [.12,.48,.86].forEach((v,i)=>{
+        const p=projected[Math.floor(v*(count-1))];if(p.z<0)return;
+        ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fillStyle=i===1?"#ffad86":"#dce5ff";ctx.fill();
+      });
+      if(!reduced)frame=requestAnimationFrame(draw);
+    };
+    const down=(e:PointerEvent)=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);};
+    const move=(e:PointerEvent)=>{
+      const rect=canvas.getBoundingClientRect();pointer={x:e.clientX-rect.left,y:e.clientY-rect.top};
+      if(dragging){rotation+=(e.clientX-lastX)*.008;tilt=Math.max(-.7,Math.min(.7,tilt+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY;}
+    };
+    const up=()=>{dragging=false;};
+    const leave=()=>{pointer={x:-1000,y:-1000};dragging=false;};
+    canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);
+    canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);canvas.addEventListener("pointerleave",leave);
+    if(reduced)draw(0);else frame=requestAnimationFrame(draw);
+    return ()=>{cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("pointerleave",leave);};
+  },[]);
+  return <div className="digital-globe" aria-label="Interactive particle globe showing global network routes">
+    <div className="globe-topline"><span>GLOBAL NETWORK</span><span className="globe-live"><i /> LIVE SYSTEMS</span></div>
+    <canvas ref={canvasRef} aria-hidden="true" />
+    <div className="globe-footer"><span>CONNECTED BY TECHNOLOGY</span><span>DRAG TO EXPLORE ↗</span></div>
+  </div>;
+}
 
 function SectionIntro({
   eyebrow,
@@ -376,11 +455,14 @@ export default function Home() {
 
         <section className="experience-section section-pad" id="experience">
           <div className="content-wrap">
-            <SectionIntro
-              eyebrow="The journey so far / 01"
-              title="Experience that works in the real world."
-              note="A career built around supporting technology where it matters — in products, on-site environments and everyday operations."
-            />
+            <div className="experience-heading">
+              <SectionIntro
+                eyebrow="The journey so far"
+                title="Experience that works in the real world."
+                note="A career built around supporting technology where it matters — in products, on-site environments and everyday operations."
+              />
+              <DigitalGlobe />
+            </div>
             <div className="experience-list">
               {experience.map((item, index) => (
                 <motion.article
@@ -393,10 +475,6 @@ export default function Home() {
                   variants={reveal}
                   transition={{ duration: 0.55, delay: index * 0.04 }}
                 >
-                  <div className="experience-index">
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <span className={item.kind === "current" ? "timeline-dot current" : "timeline-dot"} />
-                  </div>
                   <div className="experience-card">
                     <div className="company-lockup">
                       <div className="company-logo">
@@ -435,7 +513,7 @@ export default function Home() {
         <section className="expertise-section section-pad" id="expertise">
           <div className="content-wrap">
             <SectionIntro
-              eyebrow="What I bring / 02"
+              eyebrow="What I bring"
               title="A practical mix of skills."
               note="From diagnosing a device on-site to supporting enterprise products, these are the capabilities I bring to the work."
             />
@@ -452,7 +530,6 @@ export default function Home() {
                     variants={reveal}
                     transition={{ duration: 0.45, delay: index * 0.04 }}
                   >
-                    <span className="expertise-number">{group.number}</span>
                     <div className="expertise-main">
                       <div className="expertise-title">
                         <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
@@ -474,13 +551,13 @@ export default function Home() {
           <div className="content-wrap education-layout">
             <div>
               <SectionIntro
-                eyebrow="Learning / 03"
+                eyebrow="Learning"
                 title="Education & credentials."
                 note="A foundation shaped by technical study, continued learning and communication."
               />
               <div className="education-list">
                 <article className="education-item" aria-label="Bachelor's degree in Mechanical">
-                  <span className="education-icon"><GraduationCap size={22} /></span>
+                  <span className="education-logo education-logo-text" aria-label="SIMT logo"><strong>SIMT</strong><small>Karachi</small></span>
                   <div>
                     <span className="education-date">2021 — DECEMBER 2025 · GRADE B-</span>
                     <h3>Bachelor&apos;s Degree — BS Mechanical</h3>
