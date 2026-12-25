@@ -171,6 +171,12 @@ const reveal = {
   visible: { opacity: 1, y: 0 },
 };
 
+const heroRoles = [
+  "Customer Support Engineer",
+  "IT Product Support Specialist",
+  "Technical Support Engineer",
+];
+
 function SectionIntro({
   eyebrow,
   title,
@@ -192,6 +198,7 @@ function SectionIntro({
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [activeRole, setActiveRole] = useState(0);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
@@ -205,6 +212,13 @@ export default function Home() {
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveRole((current) => (current + 1) % heroRoles.length);
+    }, 2600);
+    return () => window.clearInterval(interval);
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
@@ -268,6 +282,19 @@ export default function Home() {
               <motion.h1 variants={reveal}>
                 Sharjeel Jamal<span>.</span>
               </motion.h1>
+              <motion.div className="hero-role" variants={reveal} aria-live="polite" aria-atomic="true">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={heroRoles[activeRole]}
+                    initial={{ opacity: 0, y: 13 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -13 }}
+                    transition={{ duration: 0.32, ease: "easeOut" }}
+                  >
+                    {heroRoles[activeRole]}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.div>
               <motion.p className="hero-description" variants={reveal}>
                 I&apos;m Sharjeel — an IT product support professional working across enterprise
                 technology, field operations and the people who depend on them.
