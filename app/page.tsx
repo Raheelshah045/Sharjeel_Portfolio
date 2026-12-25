@@ -187,7 +187,7 @@ function DigitalGlobe() {
       const y=1-(i/(count-1))*2, r=Math.sqrt(1-y*y), a=golden*i;
       points.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r});
     }
-    const routes=[[.12,.38],[.38,.67],[.67,.86],[.22,.79],[.08,.91],[.48,.94],[.17,.73],[.31,.88],[.55,.96],[.04,.61],[.27,.58],[.72,.93]];
+    const routes=[[.12,.38],[.38,.67],[.67,.86],[.22,.79],[.08,.91],[.48,.94],[.17,.73],[.31,.88],[.55,.96],[.04,.61],[.27,.58],[.72,.93],...Array.from({length:42},(_,i)=>{const from=((i*37+11)%97)/100;const to=((i*61+43)%97)/100;return [from,to];})];
     let rotation=-.32, tilt=-.12, dragging=false, lastX=0, lastY=0, frame=0;
     let width=0,height=0,dpr=1,pointer={x:-1000,y:-1000};
     const resize=()=>{
@@ -216,7 +216,7 @@ function DigitalGlobe() {
         if(a.z<-.18||b.z<-.18)return;
         const lift=13+(i%3)*7;
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-lift,b.x,b.y);
-        ctx.strokeStyle="rgba(93,139,255,.42)";ctx.lineWidth=.9;ctx.stroke();
+        ctx.strokeStyle="rgba(93,139,255,.52)";ctx.lineWidth=.85;ctx.stroke();
         const t=reduced ? 0.55 : ((time*.00034+i*.13)%1);
         const px=(1-t)*(1-t)*a.x+2*(1-t)*t*((a.x+b.x)/2)+t*t*b.x;
         const py=(1-t)*(1-t)*a.y+2*(1-t)*t*((a.y+b.y)/2-lift)+t*t*b.y;
@@ -397,19 +397,8 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               aria-label="Technology operations visual"
             >
-              <div className="visual-topline">
-                <span>FIELD NOTES / 001</span>
-                <span>TECH SUPPORT</span>
-              </div>
               <div className="visual-main visual-globe-main">
                 <DigitalGlobe />
-              </div>
-              <div className="visual-bottom">
-                <div>
-                  <span className="visual-caption">MY APPROACH</span>
-                  <strong>Understand. Resolve. Improve.</strong>
-                </div>
-                <span className="visual-index">01 — 04</span>
               </div>
             </motion.aside>
           </div>

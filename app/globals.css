@@ -764,3 +764,7 @@ button { font: inherit; }
  .visual-globe-main{height:330px;min-height:330px}
  .visual-globe-main .digital-globe{min-height:330px}
 }
+
+.hero-visual .visual-topline,.hero-visual .visual-bottom{display:none!important}
+.hero-visual{padding:0!important}
+.visual-globe-main{margin:0}
