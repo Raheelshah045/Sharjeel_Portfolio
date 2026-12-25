@@ -11,7 +11,6 @@ import {
   Check,
   ChevronDown,
   Command,
-  GraduationCap,
   Mail,
   MapPin,
   Menu,
@@ -218,7 +217,7 @@ function DigitalGlobe() {
         const lift=13+(i%3)*7;
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-lift,b.x,b.y);
         ctx.strokeStyle="rgba(93,139,255,.42)";ctx.lineWidth=.9;ctx.stroke();
-        const t=reduced?.55:((time*.00012+i*.19)%1);
+        const t=reduced ? 0.55 : ((time*.00012+i*.19)%1);
         const px=(1-t)*(1-t)*a.x+2*(1-t)*t*((a.x+b.x)/2)+t*t*b.x;
         const py=(1-t)*(1-t)*a.y+2*(1-t)*t*((a.y+b.y)/2-lift)+t*t*b.y;
         ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fillStyle="#9eb5ff";ctx.fill();
