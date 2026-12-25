@@ -249,9 +249,7 @@ function DigitalGlobe() {
     return ()=>{cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("pointerleave",leave);};
   },[]);
   return <div className="digital-globe" aria-label="Interactive particle globe showing global network routes">
-    <div className="globe-topline"><span>GLOBAL NETWORK</span><span className="globe-live"><i /> LIVE SYSTEMS</span></div>
     <canvas ref={canvasRef} aria-hidden="true" />
-    <div className="globe-footer"><span>CONNECTED BY TECHNOLOGY</span><span>DRAG TO EXPLORE ↗</span></div>
   </div>;
 }
 
@@ -403,17 +401,8 @@ export default function Home() {
                 <span>FIELD NOTES / 001</span>
                 <span>TECH SUPPORT</span>
               </div>
-              <div className="visual-main">
-                <div className="visual-ring ring-a" />
-                <div className="visual-ring ring-b" />
-                <div className="visual-cross cross-a" />
-                <div className="visual-cross cross-b" />
-                <div className="visual-core">
-                  <Command size={34} strokeWidth={1.35} />
-                </div>
-                <span className="orbit-label label-a">SYSTEMS</span>
-                <span className="orbit-label label-b">PEOPLE</span>
-                <span className="orbit-label label-c">SOLUTIONS</span>
+              <div className="visual-main visual-globe-main">
+                <DigitalGlobe />
               </div>
               <div className="visual-bottom">
                 <div>
@@ -454,14 +443,11 @@ export default function Home() {
 
         <section className="experience-section section-pad" id="experience">
           <div className="content-wrap">
-            <div className="experience-heading">
-              <SectionIntro
-                eyebrow="The journey so far"
-                title="Experience that works in the real world."
-                note="A career built around supporting technology where it matters — in products, on-site environments and everyday operations."
-              />
-              <DigitalGlobe />
-            </div>
+            <SectionIntro
+              eyebrow="The journey so far"
+              title="Experience that works in the real world."
+              note="A career built around supporting technology where it matters — in products, on-site environments and everyday operations."
+            />
             <div className="experience-list">
               {experience.map((item, index) => (
                 <motion.article
