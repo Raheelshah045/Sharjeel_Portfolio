@@ -523,7 +523,7 @@ export default function Home() {
                 return (
                   <motion.article
                     className="expertise-row"
-                    key={group.number}
+                    key={group.title}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
