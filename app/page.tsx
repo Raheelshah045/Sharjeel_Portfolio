@@ -379,6 +379,7 @@ export default function Home() {
               {experience.map((item, index) => (
                 <motion.article
                   className="experience-item"
+                  aria-label={`${item.role} at ${item.company}`}
                   key={item.role}
                   initial="hidden"
                   whileInView="visible"
@@ -470,7 +471,7 @@ export default function Home() {
                 note="A foundation shaped by technical study, continued learning and communication."
               />
               <div className="education-list">
-                <article className="education-item">
+                <article className="education-item" aria-label="Bachelor's degree in Mechanical">
                   <span className="education-icon"><GraduationCap size={22} /></span>
                   <div>
                     <span className="education-date">2021 — DECEMBER 2025 · GRADE B-</span>
@@ -478,7 +479,7 @@ export default function Home() {
                     <p>Sindh Institute of Management & Technology (SIMT), Karachi</p>
                   </div>
                 </article>
-                <article className="education-item">
+                <article className="education-item" aria-label="Master's degree in Islamic Studies">
                   <span className="education-icon"><GraduationCap size={22} /></span>
                   <div>
                     <span className="education-date">APRIL 2023 — MARCH 2025 · GRADE B</span>
