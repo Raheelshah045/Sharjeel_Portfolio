@@ -265,9 +265,8 @@ export default function Home() {
                 <span className="availability-dot" />
                 IT PRODUCT SUPPORT · KARACHI, PAKISTAN
               </motion.div>
-              <motion.p className="hero-kicker" variants={reveal}>Technology should just work.</motion.p>
               <motion.h1 variants={reveal}>
-                I keep systems <span>moving.</span>
+                Sharjeel Jamal<span>.</span>
               </motion.h1>
               <motion.p className="hero-description" variants={reveal}>
                 I&apos;m Sharjeel — an IT product support professional working across enterprise
