@@ -30,7 +30,7 @@
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <style>
     *,
@@ -1303,6 +1303,93 @@
       *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
     }
 
+
+    /* ── ACCESSIBLE, MODERN DESIGN SYSTEM ── */
+    :root {
+      --bg: #f7f8fc;
+      --bg2: #edf1f8;
+      --white: #ffffff;
+      --accent: #3157d5;
+      --acc2: #3157d5;
+      --navy: #101a35;
+      --text: #26324b;
+      --muted: #53617a;
+      --border: #dce3ef;
+      --sh: 0 8px 28px rgba(16, 26, 53, .07);
+      --sh2: 0 18px 48px rgba(16, 26, 53, .13);
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.7; }
+    h1, h2, h3, .nav-logo, .section-title { font-family: 'Manrope', 'Inter', sans-serif; }
+    .nav-logo { font-weight: 800; letter-spacing: -.045em; }
+    nav { min-height: 72px; height: auto; padding-top: .7rem; padding-bottom: .7rem; }
+    .nav-links a { font-weight: 600; }
+    #home {
+      min-height: min(780px, calc(100vh - 72px));
+      background: radial-gradient(ellipse at 82% 18%, rgba(91,124,235,.18), transparent 34%), linear-gradient(135deg,#f8faff 0%,#eef2fb 55%,#e8edfa 100%);
+    }
+    #home::before { background-image: linear-gradient(rgba(49,87,213,.035) 1px, transparent 1px), linear-gradient(90deg,rgba(49,87,213,.035) 1px,transparent 1px); background-size: 44px 44px; }
+    .hero-name { font-family: 'Manrope',sans-serif; letter-spacing: -.065em; line-height: 1.04; }
+    .hero-greeting, .section-tag { color: #2448bd; }
+    .hero-type-wrap { font-family: 'Manrope',sans-serif; font-weight: 700; }
+    .hero-desc { color: #465570; line-height: 1.8; }
+    .hero-btn { min-height: 46px; border-radius: 12px; box-shadow: 0 4px 12px rgba(16,26,53,.12); }
+    section { padding: clamp(64px,8vw,100px) 0; scroll-margin-top: 88px; }
+    .section-header { margin-bottom: clamp(2rem,4vw,3.25rem); }
+    .section-title { letter-spacing: -.045em; }
+    .section-tag { background: #e8edff; letter-spacing: .1em; }
+    .divider { background: linear-gradient(90deg,#3157d5,#7694f4); }
+    .exp-card, .skills-cat, .edu-card, .contact-card { border-radius: 18px; }
+    .exp-card { padding: clamp(1.25rem,3vw,2rem); }
+    .exp-logo-box { width: 64px; height: 64px; border-radius: 14px; padding: 8px; }
+    .exp-logo-box img { display:block; width:100%; height:100%; object-fit:contain; }
+    .exp-logo-fallback { display:none; font-size:.65rem; text-align:center; font-weight:800; }
+    .exp-logo-box.logo-fallback img { display:none; }
+    .exp-logo-box.logo-fallback .exp-logo-fallback { display:block; }
+    .exp-period { background:#3157d5; }
+    .exp-tag { background:#eef2ff; border-color:#dce4ff; color:#294bb8; }
+    .skills-cat-icon, .edu-icon-wrap { background:#e9eeff; }
+    .skills-cat-icon svg, .edu-icon-wrap svg { fill:#3157d5; }
+    .contact-card { min-height:156px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .contact-card-icon { width:50px; height:50px; border-radius:15px; }
+    .cc-em .contact-card-icon { background:#EA4335; }
+    .cc-em .contact-card-icon svg,
+    .cc-wa .contact-card-icon svg,
+    .cc-li .contact-card-icon svg,
+    .cc-ig .contact-card-icon svg,
+    .cc-fb .contact-card-icon svg { fill:#fff; }
+    .cc-wa .contact-card-icon { background:#25D366; }
+    .cc-li .contact-card-icon { background:#0A66C2; }
+    .cc-ig .contact-card-icon { background:linear-gradient(45deg,#feda75 0%,#fa7e1e 25%,#d62976 58%,#962fbf 78%,#4f5bd5 100%); }
+    .cc-fb .contact-card-icon { background:#0866FF; }
+    .contact-card:focus-visible, .hero-btn:focus-visible, .nav-links a:focus-visible, .back-top:focus-visible, .hamburger:focus-visible {
+      outline:3px solid #3157d5; outline-offset:4px;
+    }
+    a { -webkit-tap-highlight-color: transparent; }
+    .hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+    .hamburger span { background:var(--navy); }
+    .contact-card-val { overflow-wrap:anywhere; }
+    .back-top { color:rgba(255,255,255,.78); }
+    .back-top:hover { color:#fff; }
+    @media (max-width:768px) {
+      nav { min-height:68px; }
+      .nav-links.open { top:68px; }
+      .about-grid { grid-template-columns:1fr; gap:2rem; }
+      .exp-top { align-items:flex-start; }
+      .exp-period { white-space:normal; }
+    }
+    @media (max-width:480px) {
+      .hero-name { font-size:clamp(2.55rem,13vw,3.6rem); }
+      .hero-type-wrap { font-size:1.2rem; }
+      .container { padding-left:5%; padding-right:5%; }
+      .contact-cards { grid-template-columns:1fr 1fr; gap:.75rem; }
+      .contact-card { min-width:0; padding:1rem .6rem; }
+      .contact-card-val { font-size:.74rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .reveal,.reveal-left,.reveal-right { opacity:1; transform:none; }
+    }
+
   </style>
 </head>
 
@@ -1404,7 +1491,7 @@
 
         <article class="exp-card reveal">
           <div class="exp-header">
-            <div class="exp-logo-box" aria-label="Wavetec logo"><img src="https://www.wavetec.com/wp-content/uploads/2024/06/wavetec-logo.png" alt="Wavetec logo" loading="lazy" onerror="this.parentElement.classList.add('logo-fallback')"><span class="exp-logo-fallback">wavetec</span></div>
+            <div class="exp-logo-box" aria-label="Wavetec logo"><img src="./assets/logo.png" alt="Wavetec logo" loading="lazy" onerror="this.parentElement.classList.add('logo-fallback')"><span class="exp-logo-fallback">wavetec</span></div>
             <div class="exp-meta">
               <div class="exp-top">
                 <div>
@@ -1442,7 +1529,7 @@
 
         <article class="exp-card reveal">
           <div class="exp-header">
-            <div class="exp-logo-box" aria-label="Razi Sons logo"><img src="https://www.google.com/s2/favicons?domain=razisons.com.pk&sz=128" alt="Razi Sons company mark" loading="lazy" onerror="this.parentElement.classList.add('logo-fallback')"><span class="exp-logo-fallback">RAZI<br>SONS</span></div>
+            <div class="exp-logo-box" aria-label="Razi Sons logo"><img src="./assets/image.png" alt="Razi Sons company mark" loading="lazy" onerror="this.parentElement.classList.add('logo-fallback')"><span class="exp-logo-fallback">RAZI<br>SONS</span></div>
             <div class="exp-meta">
               <div class="exp-top">
                 <div>
@@ -1594,7 +1681,7 @@
             <div class="contact-card-label">Email</div>
             <div class="contact-card-val">sharjeelshah0342@gmail.com</div>
           </a>
-          <a href="https://wa.me/923162415960" target="_blank" class="contact-card cc-wa">
+          <a href="https://wa.me/923162415960" target="_blank" rel="noopener noreferrer" aria-label="Chat with Sharjeel on WhatsApp" class="contact-card cc-wa">
             <div class="contact-card-icon">
               <svg viewBox="0 0 24 24">
                 <path
@@ -1604,7 +1691,7 @@
             <div class="contact-card-label">WhatsApp</div>
             <div class="contact-card-val">+92 316-2415960</div>
           </a>
-          <a href="https://www.linkedin.com/in/sharjeel-jamal-020a4a221/" target="_blank" class="contact-card cc-li">
+          <a href="https://www.linkedin.com/in/sharjeel-jamal-020a4a221/" target="_blank" rel="noopener noreferrer" aria-label="View Sharjeel on LinkedIn" class="contact-card cc-li">
             <div class="contact-card-icon">
               <svg viewBox="0 0 24 24">
                 <path
@@ -1614,7 +1701,7 @@
             <div class="contact-card-label">LinkedIn</div>
             <div class="contact-card-val">Sharjeel Jamal</div>
           </a>
-          <a href="https://www.instagram.com/sharjeel034" target="_blank" class="contact-card cc-ig">
+          <a href="https://www.instagram.com/sharjeel034" target="_blank" rel="noopener noreferrer" aria-label="View Sharjeel on Instagram" class="contact-card cc-ig">
             <div class="contact-card-icon">
               <svg viewBox="0 0 24 24">
                 <path
@@ -1624,7 +1711,7 @@
             <div class="contact-card-label">Instagram</div>
             <div class="contact-card-val">@sharjeel034</div>
           </a>
-          <a href="https://www.facebook.com/sharjeel.shah.174303" target="_blank" class="contact-card cc-fb">
+          <a href="https://www.facebook.com/sharjeel.shah.174303" target="_blank" rel="noopener noreferrer" aria-label="View Sharjeel on Facebook" class="contact-card cc-fb">
             <div class="contact-card-icon">
               <svg viewBox="0 0 24 24">
                 <path
