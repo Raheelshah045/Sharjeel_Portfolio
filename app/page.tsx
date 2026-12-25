@@ -214,13 +214,18 @@ function DigitalGlobe() {
       routes.forEach(([from,to],i)=>{
         const a=projected[Math.floor(from*(count-1))],b=projected[Math.floor(to*(count-1))];
         if(a.z<-.18||b.z<-.18)return;
-        const lift=30+(i%3)*11;
-        const routeColor=i%9===0?"rgba(255,91,77,.78)":i%5===0?"rgba(255,157,75,.78)":"rgba(93,139,255,.52)";
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-lift,b.x,b.y);
-        ctx.strokeStyle=routeColor;ctx.lineWidth=i%9===0||i%5===0?1.05:.85;ctx.stroke();
+        // Build the route as a true 3D arc above the globe surface, then project it.
+        const pa=points[Math.floor(from*(count-1))],pb=points[Math.floor(to*(count-1))];
+        const mx=pa.x+pb.x,my=pa.y+pb.y,mz=pa.z+pb.z;
+        const ml=Math.hypot(mx,my,mz)||1;
+        const arcLift=1.10+(i%4)*.045;
+        const control=project({x:(mx/ml)*arcLift,y:(my/ml)*arcLift,z:(mz/ml)*arcLift},radius,cx,cy);
+        const routeColor=i%9===0?"rgba(255,91,77,.82)":i%5===0?"rgba(255,157,75,.82)":"rgba(93,139,255,.62)";
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(control.x,control.y,b.x,b.y);
+        ctx.strokeStyle=routeColor;ctx.lineWidth=i%9===0||i%5===0?1.15:.95;ctx.stroke();
         const t=reduced ? 0.55 : ((time*.00034+i*.13)%1);
-        const px=(1-t)*(1-t)*a.x+2*(1-t)*t*((a.x+b.x)/2)+t*t*b.x;
-        const py=(1-t)*(1-t)*a.y+2*(1-t)*t*((a.y+b.y)/2-lift)+t*t*b.y;
+        const px=(1-t)*(1-t)*a.x+2*(1-t)*t*control.x+t*t*b.x;
+        const py=(1-t)*(1-t)*a.y+2*(1-t)*t*control.y+t*t*b.y;
         ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fillStyle=i%9===0?"#ff6256":i%5===0?"#ffad63":"#9eb5ff";ctx.fill();
       });
       projected.forEach(p=>{
@@ -380,15 +385,11 @@ export default function Home() {
                 <a className="button button-primary" href="#experience">
                   Explore my experience <ArrowUpRight size={17} />
                 </a>
-                <a className="text-link" href="mailto:sharjeelshah0342@gmail.com">
-                  Get in touch <ArrowDownRight size={17} />
+                <a className="text-link hero-email-link" href="mailto:sharjeelshah0342@gmail.com" aria-label="Get in touch by email — opens your email app">
+                  Get in touch <Mail size={16} /><span className="email-action-hint">Opens your email app</span>
                 </a>
               </motion.div>
-              <motion.div className="hero-footnote" variants={reveal}>
-                <span><MapPin size={14} /> Karachi, Pakistan</span>
-                <span className="footnote-separator" />
-                <span>Support · Operations · Technology</span>
-              </motion.div>
+
             </motion.div>
 
             <motion.aside
