@@ -9,8 +9,8 @@
   --blue-deep: #233fc5;
   --orange: #f06a45;
   --white: #fff;
-  --font-body: "DM Sans", Arial, sans-serif;
-  --font-display: "Manrope", "DM Sans", sans-serif;
+  --font-body: var(--font-dm-sans), Arial, sans-serif;
+  --font-display: var(--font-manrope), var(--font-dm-sans), sans-serif;
   --wrap: 1180px;
 }
 
