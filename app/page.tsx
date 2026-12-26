@@ -309,7 +309,7 @@ export default function Home() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Sharjeel Jamal home">
+        <a className="brand" href="/" onClick={closeMenu} aria-label="Sharjeel Jamal home">
           <span className="brand-mark">SJ</span>
           <span className="brand-name">Sharjeel Jamal<span className="brand-dot">.</span></span>
         </a>
@@ -325,21 +325,21 @@ export default function Home() {
         </button>
         <nav id="primary-navigation" className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
           {[
-            ["About", "#about", "about"],
-            ["Experience", "#experience", "experience"],
-            ["Expertise", "#expertise", "expertise"],
-            ["Education", "#education", "education"],
+            ["About", "/about", "about"],
+            ["Experience", "/experience", "experience"],
+            ["Expertise", "/expertise", "expertise"],
+            ["Education", "/education", "education"],
           ].map(([label, href, id]) => (
             <a
               key={id}
               href={href}
-              className={activeSection === id ? "nav-link active" : "nav-link"}
+              className="nav-link"
               onClick={closeMenu}
             >
               {label}
             </a>
           ))}
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>
+          <a className="nav-contact" href="/contact" onClick={closeMenu}>
             Let&apos;s connect <ArrowUpRight size={15} />
           </a>
         </nav>
@@ -618,9 +618,9 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <a className="footer-brand" href="#home">SJ<span>.</span></a>
+        <a className="footer-brand" href="/">SJ<span>.</span></a>
         <p>© {new Date().getFullYear()} Sharjeel Jamal. Built with care.</p>
-        <a className="back-top" href="#home">Back to top <ChevronDown size={15} /></a>
+        <a className="back-top" href="/">Back to home <ChevronDown size={15} /></a>
       </footer>
     </>
   );
