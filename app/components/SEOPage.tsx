@@ -40,6 +40,23 @@ export function SEOPage({
           ))}
         </nav>
       </header>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `https://sharjeeljamal.vercel.app/${current.toLowerCase()}/#webpage`,
+            name: title,
+            description: intro,
+            url: `https://sharjeeljamal.vercel.app/${current.toLowerCase()}/`,
+            inLanguage: "en-PK",
+            isPartOf: { "@id": "https://sharjeeljamal.vercel.app/#website" },
+            about: { "@id": "https://sharjeeljamal.vercel.app/#person" },
+            breadcrumb: { "@id": `https://sharjeeljamal.vercel.app/${current.toLowerCase()}/#breadcrumb` },
+          }),
+        }}
+      />
       <main id="main" className="seo-main">
         <div className="seo-hero">
           <div className="seo-wrap">
@@ -77,6 +94,7 @@ export function BreadcrumbSchema({ name, path }: { name: string; path: string })
         __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
+          "@id": site + path + "#breadcrumb",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: site },
             { "@type": "ListItem", position: 2, name, item: site + path },
