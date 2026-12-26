@@ -851,3 +851,16 @@ button { font: inherit; }
  .seo-skill{padding:22px}
  .seo-next{padding-bottom:48px}
 }
+
+.not-found-page{
+ min-height:calc(100vh - 82px);display:flex;flex-direction:column;align-items:flex-start;
+ justify-content:center;padding:90px max(5.5vw,calc((100vw - var(--wrap))/2));
+ background:#171c25;color:#fff;
+}
+.not-found-page .eyebrow{color:#91a4ff}
+.not-found-page h1{max-width:780px;margin:16px 0;font:800 clamp(44px,7vw,78px)/1.06 var(--font-display);letter-spacing:-.075em}
+.not-found-page p{max-width:590px;color:#b8bec8;font-size:15px;line-height:1.85}
+.not-found-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:24px}
+.not-found-actions>a:not(.button){color:#c5c9d0;font-size:13px;font-weight:700}
+.not-found-actions>a:not(.button):hover{color:#fff}
+@media(max-width:760px){.not-found-page{min-height:calc(100vh - 150px);padding:70px 23px}.not-found-actions{gap:16px}}
