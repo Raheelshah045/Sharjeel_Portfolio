@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SEOPage, BreadcrumbSchema } from "../components/SEOPage";
 
 export const metadata: Metadata = {
-  title: "Contact Sharjeel Jamal | IT Product Support",
+  title: "Contact Sharjeel Jamal",
   description: "Contact Sharjeel Jamal in Karachi, Pakistan, for professional opportunities, collaboration and conversations about IT product support and technical operations.",
   alternates: { canonical: "/contact" },
   openGraph: { title: "Contact Sharjeel Jamal", description: "Get in touch about professional opportunities and technical support.", url: "/contact", type: "website" },
