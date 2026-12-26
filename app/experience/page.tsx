@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 };
 
 const roles = [
-  { company: "PsychPlus", role: "IT Product Support Specialist", period: "December 2026 — Present", place: "Karachi, Pakistan", detail: "Product support focused on helping teams keep their technology and day-to-day operations running smoothly.", skills: ["Product support", "Issue resolution", "IT operations"] },
-  { company: "Wavetec", role: "Team Lead Support Engineer", period: "January 2024 — December 2026", place: "Pakistan · On-site", detail: "Technical support and support engineering leadership across enterprise technology environments.", skills: ["Technical support", "Team coordination", "Enterprise systems"] },
-  { company: "Wavetec", role: "Field Operations Engineer", period: "June 2022 — January 2024", place: "Karachi, Pakistan · On-site", detail: "Field operations and on-site technical support for deployed technology and customer environments.", skills: ["Field operations", "Hardware support", "Troubleshooting"] },
-  { company: "Razi Sons Pvt Ltd", role: "IT Assistant", period: "May 2021 — May 2022", place: "Karachi, Pakistan · On-site", detail: "IT support responsibilities across everyday business technology needs.", skills: ["IT support", "Systems", "User assistance"] },
+  { company: "PsychPlus", role: "IT Product Support Specialist", period: "December 2026 — Present", place: "Karachi, Pakistan", detail: "The portfolio identifies this as the current IT Product Support Specialist role. The focus is product support and helping teams use technology in day-to-day operations.", skills: ["IT product support", "Issue resolution", "IT operations"] },
+  { company: "Wavetec", role: "Team Lead Support Engineer", period: "January 2024 — December 2026", place: "Pakistan · On-site", detail: "Progressed into a Team Lead Support Engineer role after working in field operations. The portfolio describes the role as technical support and support engineering leadership in enterprise technology environments.", skills: ["Support engineering", "Technical support", "Team coordination"] },
+  { company: "Wavetec", role: "Field Operations Engineer", period: "June 2022 — January 2024", place: "Karachi, Pakistan · On-site", detail: "Worked in field operations and on-site technical support for deployed technology and customer environments.", skills: ["Field operations", "On-site support", "Troubleshooting"] },
+  { company: "Razi Sons Pvt Ltd", role: "IT Assistant", period: "May 2021 — May 2022", place: "Karachi, Pakistan · On-site", detail: "Earlier IT Assistant experience supporting everyday business technology needs.", skills: ["IT support", "Systems", "User assistance"] },
 ];
 
 export default function ExperiencePage() {
