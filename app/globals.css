@@ -785,3 +785,69 @@ button { font: inherit; }
 }
 .hero-email-cta:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.36);transform:translateY(-2px)}
 .hero-email-cta .hero-email-arrow{align-self:flex-start;margin:-3px -5px 0 1px;opacity:.8}
+
+
+/* SEO landing pages — shared visual language, independently crawlable content. */
+.seo-header{
+  min-height:82px;padding:0 max(5.5vw,calc((100vw - var(--wrap))/2));
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+  position:relative;z-index:5;background:#171c25;color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.seo-header .brand-name{color:#fff}
+.seo-nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px);flex-wrap:wrap}
+.seo-nav a{color:#c5c9d0;font-size:12px;font-weight:650;transition:color .2s ease}
+.seo-nav a:hover,.seo-nav a[aria-current="page"]{color:#fff}
+.seo-main{min-height:70vh;background:var(--paper)}
+.seo-wrap{width:min(100% - 48px,var(--wrap));margin-inline:auto}
+.seo-hero{padding:68px 0 76px;background:#171c25;color:#fff;position:relative;overflow:hidden}
+.seo-hero:after{content:"";position:absolute;width:540px;height:540px;right:-180px;top:-340px;border-radius:50%;background:radial-gradient(circle,rgba(52,88,245,.28),transparent 68%);pointer-events:none}
+.seo-hero .seo-wrap{position:relative;z-index:1}
+.seo-breadcrumb{display:flex;gap:10px;align-items:center;margin-bottom:36px;color:#8e98a8;font-size:11px}
+.seo-breadcrumb a:hover{color:#fff}
+.seo-hero .eyebrow{color:#91a4ff}
+.seo-hero h1{max-width:900px;margin:14px 0 18px;font:800 clamp(42px,6vw,72px)/1.06 var(--font-display);letter-spacing:-.075em}
+.seo-intro{max-width:700px;margin:0;color:#b8bec8;font-size:16px;line-height:1.85}
+.seo-content{padding-top:72px;padding-bottom:58px}
+.seo-prose{max-width:820px}
+.seo-prose h2,.seo-role h2,.seo-skill h2,.seo-contact-grid h2{margin:0 0 14px;font:800 clamp(23px,3vw,32px)/1.25 var(--font-display);letter-spacing:-.05em}
+.seo-prose h2:not(:first-child){margin-top:42px}
+.seo-prose p,.seo-prose li{color:#5d646e;font-size:15px;line-height:1.9}
+.seo-prose ul{padding-left:22px}
+.seo-role-list{max-width:900px;border-top:1px solid var(--line)}
+.seo-role{padding:28px 0;border-bottom:1px solid var(--line)}
+.seo-role .eyebrow{margin-bottom:10px}
+.seo-role h2{margin-bottom:7px}
+.seo-role h3{margin:0 0 12px;color:#4c5665;font:700 14px/1.6 var(--font-body)}
+.seo-role p{max-width:720px;margin:0;color:#626a75;font-size:14px;line-height:1.85}
+.seo-role ul,.seo-skill ul{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:17px 0 0;list-style:none}
+.seo-role li,.seo-skill li{padding:6px 10px;background:#fff;border:1px solid #e1e3e8;border-radius:4px;color:#566071;font-size:11px;font-weight:650}
+.seo-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.seo-skill{padding:27px;border:1px solid #e0e1dc;border-radius:8px;background:rgba(255,255,255,.55)}
+.seo-skill p{margin:0;color:#707781;font-size:13px;line-height:1.75}
+.seo-footnote{margin:34px 0 0;color:#858b93;font-size:11px;line-height:1.7}
+.seo-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.seo-contact-grid article{padding:26px;border:1px solid #e0e1dc;border-radius:8px;background:rgba(255,255,255,.55)}
+.seo-contact-grid .eyebrow{margin-bottom:15px}
+.seo-contact-grid h2{font-size:22px}
+.seo-contact-grid p{min-height:52px;color:#707781;font-size:13px;line-height:1.75}
+.seo-contact-link{display:inline-block;margin-top:10px;color:var(--blue-deep);font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.seo-next{padding:26px 0 70px;border-top:1px solid var(--line)}
+.seo-next>p{margin:0 0 14px;color:#68717c;font-size:12px;font-weight:700}
+.seo-next>div{display:flex;gap:10px 22px;flex-wrap:wrap}
+.seo-next a{color:var(--blue-deep);font-size:12px;font-weight:700}
+.seo-next a:hover{text-decoration:underline}
+@media(max-width:900px){.seo-nav{gap:12px}.seo-nav a{font-size:11px}.seo-contact-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .seo-header{min-height:0;padding:18px 22px;align-items:flex-start;flex-direction:column;gap:13px}
+ .seo-nav{gap:10px 17px}
+ .seo-nav a{font-size:11px}
+ .seo-hero{padding:42px 0 54px}
+ .seo-breadcrumb{margin-bottom:27px}
+ .seo-wrap{width:calc(100% - 44px)}
+ .seo-content{padding-top:48px;padding-bottom:40px}
+ .seo-skill-grid,.seo-contact-grid{grid-template-columns:1fr}
+ .seo-contact-grid p{min-height:0}
+ .seo-skill{padding:22px}
+ .seo-next{padding-bottom:48px}
+}
