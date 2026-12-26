@@ -21,22 +21,22 @@ const siteUrl = "https://sharjeeljamal.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sharjeel Jamal — IT Product Support & Operations",
+    default: "Sharjeel Jamal | IT Product Support Specialist",
     template: "%s | Sharjeel Jamal",
   },
   description:
-    "The professional portfolio of Sharjeel Jamal — IT Product Support Specialist with experience in enterprise support, field operations, system troubleshooting and technical leadership.",
+    "Sharjeel Jamal is an IT Product Support Specialist in Karachi, Pakistan, with experience in enterprise IT support, product troubleshooting, field operations and technical support.",
   applicationName: "Sharjeel Jamal Portfolio",
   authors: [{ name: "Sharjeel Jamal", url: siteUrl }],
   creator: "Sharjeel Jamal",
-  keywords: ["Sharjeel Jamal", "IT Product Support Specialist", "Technical Support Engineer", "Enterprise IT Support", "Field Operations Engineer", "Karachi Pakistan"],
+  keywords: ["Sharjeel Jamal", "IT Product Support Specialist", "IT Product Support", "Product Support Specialist", "Enterprise IT Support", "Technical Support", "IT Support Karachi", "Field Operations Engineer", "Karachi Pakistan"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "Sharjeel Jamal — IT Product Support & Operations",
+    title: "Sharjeel Jamal | IT Product Support Specialist",
     description:
-      "Enterprise IT support, product operations and technical problem-solving in Karachi, Pakistan.",
+      "IT Product Support Specialist in Karachi, Pakistan. Explore experience in enterprise IT support, product troubleshooting and technical operations.",
     siteName: "Sharjeel Jamal",
     locale: "en_PK",
   },
@@ -87,9 +87,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   "@type": "WebSite",
                   "@id": `${siteUrl}/#website`,
                   url: siteUrl,
-                  name: "Sharjeel Jamal — IT Product Support & Operations",
+                  name: "Sharjeel Jamal | IT Product Support Specialist",
                   description:
-                    "The professional portfolio of Sharjeel Jamal, covering IT product support, enterprise technology, field operations and technical support.",
+                    "Professional portfolio of Sharjeel Jamal, an IT Product Support Specialist covering enterprise technology, product troubleshooting and field operations.",
                   inLanguage: "en-PK",
                   publisher: { "@id": `${siteUrl}/#person` },
                 },
