@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SEOPage, BreadcrumbSchema } from "../components/SEOPage";
 
 export const metadata: Metadata = {
-  title: "Work Experience | Sharjeel Jamal",
+  title: "Work Experience",
   description: "Explore Sharjeel Jamal’s professional experience in IT product support, support engineering and field operations at PsychPlus, Wavetec and Razi Sons.",
   alternates: { canonical: "/experience" },
   openGraph: { title: "Work Experience | Sharjeel Jamal", description: "Career history across product support, enterprise technology and field operations.", url: "/experience", type: "website" },
