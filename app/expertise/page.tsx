@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SEOPage, BreadcrumbSchema } from "../components/SEOPage";
 
 export const metadata: Metadata = {
-  title: "IT Support Skills & Expertise | Sharjeel Jamal",
+  title: "IT Support Skills & Expertise",
   description: "Review Sharjeel Jamal’s skills in enterprise IT support, product troubleshooting, field operations, networking, hardware diagnostics and office productivity.",
   alternates: { canonical: "/expertise" },
   openGraph: { title: "IT Support Skills & Expertise | Sharjeel Jamal", description: "Technical support, infrastructure, field operations and productivity skills.", url: "/expertise", type: "website" },
