@@ -188,6 +188,10 @@ function DigitalGlobe() {
     const points: { x: number; y: number; z: number }[] = [];
     const torus: { x: number; y: number; z: number }[] = [];
     const flow: { x: number; y: number; z: number }[] = [];
+    const chip: { x: number; y: number; z: number }[] = [];
+    const cube: { x: number; y: number; z: number }[] = [];
+    const helix: { x: number; y: number; z: number }[] = [];
+    const servers: { x: number; y: number; z: number }[] = [];
     const offsetsX = new Float32Array(count);
     const offsetsY = new Float32Array(count);
     const velocityX = new Float32Array(count);
@@ -215,6 +219,63 @@ function DigitalGlobe() {
         x: lane * 1.55 + Math.sin(progress * Math.PI * 12) * 0.12,
         y: Math.sin(progress * Math.PI * 8 + lane * 2) * 0.38,
         z: (progress - 0.5) * 1.5,
+      });
+
+      // Microchip: central silicon die surrounded by four pin banks and traces.
+      const chipPhase = (i % 4) / 4;
+      const chipStep = Math.floor(i / 4) % 19;
+      const chipT = (chipStep / 18) * 2 - 1;
+      const chipSide = Math.floor(i / 4) % 4;
+      const chipEdge = 0.48 + (Math.floor(i / 76) % 3) * 0.055;
+      const chipPin = (Math.floor(i / 4) % 5) < 3;
+      let chipX = chipT * 0.52;
+      let chipY = chipT * 0.52;
+      if (chipSide === 0) chipY = chipEdge;
+      if (chipSide === 1) chipX = chipEdge;
+      if (chipSide === 2) chipY = -chipEdge;
+      if (chipSide === 3) chipX = -chipEdge;
+      if (!chipPin) {
+        const ring = 0.12 + ((i * 17) % 31) / 100;
+        const angle = i * 2.399;
+        chipX = Math.cos(angle) * ring;
+        chipY = Math.sin(angle) * ring;
+      }
+      chip.push({ x: chipX, y: chipY, z: chipPin ? ((i % 7) - 3) * 0.018 : 0.12 });
+
+      // Cube: evenly distributed points along the twelve edges of a wireframe volume.
+      const edge = i % 12;
+      const t = ((Math.floor(i / 12) * 37) % Math.ceil(count / 12)) / Math.ceil(count / 12);
+      const sign = (v: number) => v % 2 === 0 ? -0.48 : 0.48;
+      const fixedA = sign(Math.floor(edge / 4));
+      const fixedB = sign(Math.floor(edge / 2));
+      const varying = t * 0.96 - 0.48;
+      const cubePoint = edge % 3 === 0
+        ? { x: varying, y: fixedA, z: fixedB }
+        : edge % 3 === 1
+          ? { x: fixedA, y: varying, z: fixedB }
+          : { x: fixedA, y: fixedB, z: varying };
+      cube.push(cubePoint);
+
+      // Double helix: two interwoven strands with subtle connecting rungs.
+      const helixT = (i / count) * Math.PI * 7;
+      const strand = i % 2 === 0 ? 0 : Math.PI;
+      helix.push({
+        x: Math.cos(helixT + strand) * 0.36,
+        y: ((i / count) - 0.5) * 1.35,
+        z: Math.sin(helixT + strand) * 0.36,
+      });
+
+      // Three stacked server units, each with a front panel and depth.
+      const unit = i % 3;
+      const serverT = ((Math.floor(i / 3) * 29) % Math.ceil(count / 3)) / Math.ceil(count / 3);
+      const serverFace = Math.floor(i / 3) % 4;
+      const serverX = (serverT - 0.5) * 0.92;
+      const serverY = (unit - 1) * 0.43 + (((Math.floor(i / 3) % 7) - 3) * 0.008);
+      const serverZ = serverFace === 0 ? 0.34 : serverFace === 1 ? -0.34 : (serverFace === 2 ? serverT - 0.5 : 0.34);
+      servers.push({
+        x: serverFace === 1 ? -serverX : serverFace === 2 ? -0.46 : serverFace === 3 ? 0.46 : serverX,
+        y: serverY,
+        z: serverZ,
       });
     }
 
@@ -299,14 +360,16 @@ function DigitalGlobe() {
       const cy = height * 0.52;
       if (!dragging && !reduced) rotation += delta * 0.10;
 
-      // Globe -> neural network -> flowing data, with a smooth morph between each form.
-      const cycle = elapsed % 30;
-      const mode = cycle < 16 ? 0 : cycle < 23 ? 1 : 2;
-      const nextMode = mode === 0 ? 1 : mode === 1 ? 2 : 0;
-      const phaseStart = mode === 0 ? 16 : mode === 1 ? 23 : 30;
-      const transition = smooth((cycle - (phaseStart - 2.5)) / 2.5);
-      const targetSet = nextMode === 1 ? torus : nextMode === 2 ? flow : points;
-      const activeSet = mode === 0 ? points : mode === 1 ? torus : flow;
+      // Seven technical formations morph from one shared particle population.
+      // Globe, network ring, data stream, microchip, wireframe cube, double helix, server stack.
+      const formations = [points, torus, flow, chip, cube, helix, servers];
+      const cycle = elapsed % 56;
+      const mode = Math.floor(cycle / 8);
+      const nextMode = (mode + 1) % formations.length;
+      const phase = cycle % 8;
+      const transition = smooth((phase - 5.6) / 2.4);
+      const activeSet = formations[mode];
+      const targetSet = formations[nextMode];
       const projected = new Array<{ x: number; y: number; z: number }>(count);
 
       for (let i = 0; i < count; i++) {
@@ -343,7 +406,7 @@ function DigitalGlobe() {
         };
       }
 
-      if (mode === 0 || (mode === 2 && transition > 0.65)) {
+      if (mode === 0 || (nextMode === 0 && transition > 0.65)) {
         ctx.strokeStyle = "rgba(115,151,255,.10)";
         ctx.lineWidth = 0.7;
         ctx.beginPath();
@@ -357,7 +420,7 @@ function DigitalGlobe() {
         ctx.stroke();
       }
 
-      if (mode === 0 || transition < 0.8) {
+      if (mode === 0 || (nextMode === 0 && transition > 0.2)) {
         routes.forEach(([from, to], i) => {
           const a = projected[Math.floor(from * (count - 1))];
           const b = projected[Math.floor(to * (count - 1))];
@@ -496,7 +559,7 @@ function DigitalGlobe() {
   }, []);
 
   return (
-    <div className="digital-globe" aria-label="Interactive particle globe, neural network and data-flow visual">
+    <div className="digital-globe" aria-label="Interactive particle globe, neural network, data flow, microchip, cube, double helix and server visual">
       <canvas ref={canvasRef} aria-hidden="true" />
     </div>
   );
