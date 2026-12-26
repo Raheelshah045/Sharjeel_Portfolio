@@ -42,9 +42,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sharjeel Jamal — IT Product Support & Operations",
+    title: "Sharjeel Jamal | IT Product Support Specialist",
     description:
-      "Enterprise IT support, product operations and technical problem-solving in Karachi, Pakistan.",
+      "IT Product Support Specialist in Karachi, Pakistan, with experience in enterprise IT support and product troubleshooting.",
   },
   robots: { index: true, follow: true },
 };
