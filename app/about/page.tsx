@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SEOPage, BreadcrumbSchema } from "../components/SEOPage";
 
 export const metadata: Metadata = {
-  title: "About Sharjeel Jamal",
+  title: "About",
   description: "Learn about Sharjeel Jamal, a Karachi-based IT product support professional with experience across enterprise technology, field engineering and technical operations.",
   alternates: { canonical: "/about" },
   openGraph: { title: "About Sharjeel Jamal", description: "Professional background, approach to support and career focus.", url: "/about", type: "profile" },
