@@ -56,20 +56,35 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Sharjeel Jamal",
-              jobTitle: "IT Product Support Specialist",
-              url: siteUrl,
-              sameAs: [
-                "https://www.linkedin.com/in/sharjeel-jamal-020a4a221/",
-                "https://www.instagram.com/sharjeel034",
-                "https://www.facebook.com/sharjeel.shah.174303",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  "@id": `${siteUrl}/#person`,
+                  name: "Sharjeel Jamal",
+                  jobTitle: "IT Product Support Specialist",
+                  url: siteUrl,
+                  sameAs: [
+                    "https://www.linkedin.com/in/sharjeel-jamal-020a4a221/",
+                    "https://www.instagram.com/sharjeel034",
+                    "https://www.facebook.com/sharjeel.shah.174303",
+                  ],
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Karachi",
+                    addressCountry: "PK",
+                  },
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": `${siteUrl}/#website`,
+                  url: siteUrl,
+                  name: "Sharjeel Jamal — IT Product Support & Operations",
+                  description:
+                    "The professional portfolio of Sharjeel Jamal, covering IT product support, enterprise technology, field operations and technical support.",
+                  inLanguage: "en-PK",
+                  publisher: { "@id": `${siteUrl}/#person` },
+                },
               ],
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Karachi",
-                addressCountry: "PK",
-              },
             }),
           }}
         />
