@@ -175,88 +175,331 @@ const heroRoles = [
 
 function DigitalGlobe() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
+    const ctx = canvas?.getContext("2d", { alpha: true });
     if (!canvas || !ctx) return;
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const points: {x:number;y:number;z:number}[] = [];
-    const count = 7600;
+    const mobile = window.matchMedia("(max-width: 700px)").matches;
+    const count = mobile ? 4300 : 7600;
     const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i=0;i<count;i++) {
-      const y=1-(i/(count-1))*2, r=Math.sqrt(1-y*y), a=golden*i;
-      points.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r});
+    const points: { x: number; y: number; z: number }[] = [];
+    const torus: { x: number; y: number; z: number }[] = [];
+    const flow: { x: number; y: number; z: number }[] = [];
+    const offsetsX = new Float32Array(count);
+    const offsetsY = new Float32Array(count);
+    const velocityX = new Float32Array(count);
+    const velocityY = new Float32Array(count);
+
+    for (let i = 0; i < count; i++) {
+      const y = 1 - (i / (count - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const a = golden * i;
+      points.push({ x: Math.cos(a) * r, y, z: Math.sin(a) * r });
+
+      const u = (i / count) * Math.PI * 2;
+      const v = i * 0.071;
+      const major = 0.66;
+      const minor = 0.31;
+      torus.push({
+        x: (major + minor * Math.cos(v)) * Math.cos(u),
+        y: minor * Math.sin(v) * 1.12,
+        z: (major + minor * Math.cos(v)) * Math.sin(u),
+      });
+
+      const lane = (i % 19) / 18 - 0.5;
+      const progress = i / count;
+      flow.push({
+        x: lane * 1.55 + Math.sin(progress * Math.PI * 12) * 0.12,
+        y: Math.sin(progress * Math.PI * 8 + lane * 2) * 0.38,
+        z: (progress - 0.5) * 1.5,
+      });
     }
-    const routes=[[.12,.38],[.38,.67],[.67,.86],[.22,.79],[.08,.91],[.48,.94],[.17,.73],[.31,.88],[.55,.96],[.04,.61],[.27,.58],[.72,.93],...Array.from({length:42},(_,i)=>{const from=((i*37+11)%97)/100;const to=((i*61+43)%97)/100;return [from,to];})];
-    let rotation=-.32, tilt=-.12, dragging=false, lastX=0, lastY=0, frame=0;
-    let width=0,height=0,dpr=1,pointer={x:-1000,y:-1000};
-    const resize=()=>{
-      const rect=canvas.getBoundingClientRect(); width=Math.max(1,rect.width); height=Math.max(1,rect.height);
-      dpr=Math.min(window.devicePixelRatio||1,2); canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    const routes = [
+      [.12, .38], [.38, .67], [.67, .86], [.22, .79], [.08, .91],
+      [.48, .94], [.17, .73], [.31, .88], [.55, .96], [.04, .61],
+      [.27, .58], [.72, .93],
+      ...Array.from({ length: 42 }, (_, i) => {
+        const from = ((i * 37 + 11) % 97) / 100;
+        const to = ((i * 61 + 43) % 97) / 100;
+        return [from, to];
+      }),
+    ];
+    const links = Array.from({ length: mobile ? 150 : 260 }, (_, i) => [
+      (i * 29 + 7) % count,
+      (i * 71 + 113) % count,
+    ]);
+
+    let rotation = -0.32;
+    let tilt = -0.12;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let frame = 0;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let elapsed = 0;
+    let lastTime = 0;
+    let ripple: { x: number; y: number; start: number } | null = null;
+    const pointer = { x: -1000, y: -1000, active: false };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    const observer=new ResizeObserver(resize); observer.observe(canvas);
-    const project=(p:{x:number;y:number;z:number},radius:number,cx:number,cy:number)=>{
-      const co=Math.cos(rotation),si=Math.sin(rotation),x=p.x*co-p.z*si,z=p.x*si+p.z*co;
-      const ct=Math.cos(tilt),st=Math.sin(tilt),y=p.y*ct-z*st,depth=p.y*st+z*ct;
-      const scale=2.8/(2.8-depth*.42);
-      return {x:cx+x*radius*scale,y:cy+y*radius*scale,z:depth};
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+
+    const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+    const smooth = (t: number) => {
+      const v = Math.max(0, Math.min(1, t));
+      return v * v * (3 - 2 * v);
     };
-    const draw=(time:number)=>{
-      ctx.clearRect(0,0,width,height);
-      const radius=Math.min(width*.47,height*.52,172),cx=width*.49,cy=height*.52;
-      if(!dragging&&!reduced) rotation+=.0017;
-      const projected=points.map(p=>project(p,radius,cx,cy));
-      ctx.strokeStyle="rgba(115,151,255,.10)";ctx.lineWidth=.7;ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.stroke();
-      ctx.strokeStyle="rgba(124,153,255,.13)";ctx.lineWidth=.65;ctx.beginPath();
-      ctx.ellipse(cx,cy,radius,radius*.34,0,0,Math.PI*2);ctx.ellipse(cx,cy,radius*.66,radius,0,0,Math.PI*2);ctx.stroke();
-      routes.forEach(([from,to],i)=>{
-        const a=projected[Math.floor(from*(count-1))],b=projected[Math.floor(to*(count-1))];
-        if(a.z<-.18||b.z<-.18)return;
-        // Build the route as a true 3D arc above the globe surface, then project it.
-        const pa=points[Math.floor(from*(count-1))],pb=points[Math.floor(to*(count-1))];
-        const mx=pa.x+pb.x,my=pa.y+pb.y,mz=pa.z+pb.z;
-        const ml=Math.hypot(mx,my,mz)||1;
-        const arcLift=1.10+(i%4)*.045;
-        const control=project({x:(mx/ml)*arcLift,y:(my/ml)*arcLift,z:(mz/ml)*arcLift},radius,cx,cy);
-        const routeColor=i%9===0?"rgba(255,91,77,.82)":i%5===0?"rgba(255,157,75,.82)":"rgba(93,139,255,.62)";
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(control.x,control.y,b.x,b.y);
-        ctx.strokeStyle=routeColor;ctx.lineWidth=i%9===0||i%5===0?1.15:.95;ctx.stroke();
-        const t=reduced ? 0.55 : ((time*.00034+i*.13)%1);
-        const px=(1-t)*(1-t)*a.x+2*(1-t)*t*control.x+t*t*b.x;
-        const py=(1-t)*(1-t)*a.y+2*(1-t)*t*control.y+t*t*b.y;
-        ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fillStyle=i%9===0?"#ff6256":i%5===0?"#ffad63":"#9eb5ff";ctx.fill();
-      });
-      projected.forEach(p=>{
-        if(p.z<-.12)return;
-        const dx=pointer.x-p.x,dy=pointer.y-p.y,hover=dx*dx+dy*dy<95;
-        const alpha=.25+Math.max(0,p.z)*.68;
-        ctx.beginPath();ctx.arc(p.x,p.y,hover?2.2:.8+Math.max(0,p.z)*.75,0,Math.PI*2);
-        ctx.fillStyle=hover?"#fff":"rgba(139,169,255,"+alpha+")";ctx.fill();
-        if(hover){ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);ctx.strokeStyle="rgba(146,174,255,.45)";ctx.stroke();}
-      });
-      [.12,.48,.86].forEach((v,i)=>{
-        const p=projected[Math.floor(v*(count-1))];if(p.z<0)return;
-        ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fillStyle=i===1?"#ffad86":"#dce5ff";ctx.fill();
-      });
-      if(!reduced)frame=requestAnimationFrame(draw);
+
+    const project = (
+      p: { x: number; y: number; z: number },
+      radius: number,
+      cx: number,
+      cy: number,
+    ) => {
+      const co = Math.cos(rotation);
+      const si = Math.sin(rotation);
+      const x = p.x * co - p.z * si;
+      const z = p.x * si + p.z * co;
+      const ct = Math.cos(tilt);
+      const st = Math.sin(tilt);
+      const y = p.y * ct - z * st;
+      const depth = p.y * st + z * ct;
+      const scale = 2.8 / (2.8 - depth * 0.42);
+      return {
+        x: cx + x * radius * scale,
+        y: cy + y * radius * scale,
+        z: depth,
+      };
     };
-    const down=(e:PointerEvent)=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);};
-    const move=(e:PointerEvent)=>{
-      const rect=canvas.getBoundingClientRect();pointer={x:e.clientX-rect.left,y:e.clientY-rect.top};
-      if(dragging){rotation+=(e.clientX-lastX)*.008;tilt=Math.max(-.7,Math.min(.7,tilt+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY;}
+
+    const draw = (time: number) => {
+      const delta = lastTime ? Math.min(0.032, (time - lastTime) / 1000) : 0.016;
+      lastTime = time;
+      elapsed += delta;
+      ctx.clearRect(0, 0, width, height);
+
+      const radius = Math.min(width * 0.47, height * 0.52, mobile ? 145 : 172);
+      const cx = width * 0.49;
+      const cy = height * 0.52;
+      if (!dragging && !reduced) rotation += delta * 0.10;
+
+      // Globe -> neural network -> flowing data, with a smooth morph between each form.
+      const cycle = elapsed % 30;
+      const mode = cycle < 16 ? 0 : cycle < 23 ? 1 : 2;
+      const nextMode = mode === 0 ? 1 : mode === 1 ? 2 : 0;
+      const phaseStart = mode === 0 ? 16 : mode === 1 ? 23 : 30;
+      const transition = smooth((cycle - (phaseStart - 2.5)) / 2.5);
+      const targetSet = nextMode === 1 ? torus : nextMode === 2 ? flow : points;
+      const activeSet = mode === 0 ? points : mode === 1 ? torus : flow;
+      const projected = new Array<{ x: number; y: number; z: number }>(count);
+
+      for (let i = 0; i < count; i++) {
+        const a = activeSet[i];
+        const b = targetSet[i];
+        const base = project({
+          x: mix(a.x, b.x, transition),
+          y: mix(a.y, b.y, transition),
+          z: mix(a.z, b.z, transition),
+        }, radius, cx, cy);
+
+        // Cursor repulsion with damped spring recovery to each particle's home position.
+        const dx = base.x + offsetsX[i] - pointer.x;
+        const dy = base.y + offsetsY[i] - pointer.y;
+        const distanceSq = dx * dx + dy * dy;
+        const reach = mobile ? 85 : 125;
+        if (pointer.active && distanceSq < reach * reach) {
+          const distance = Math.sqrt(distanceSq) || 1;
+          const force = (1 - distance / reach) * (mobile ? 95 : 145);
+          velocityX[i] += (dx / distance) * force * delta * 9;
+          velocityY[i] += (dy / distance) * force * delta * 9;
+        }
+        velocityX[i] += -offsetsX[i] * 23 * delta;
+        velocityY[i] += -offsetsY[i] * 23 * delta;
+        const damping = Math.exp(-8.5 * delta);
+        velocityX[i] *= damping;
+        velocityY[i] *= damping;
+        offsetsX[i] += velocityX[i] * delta;
+        offsetsY[i] += velocityY[i] * delta;
+        projected[i] = {
+          x: base.x + offsetsX[i],
+          y: base.y + offsetsY[i],
+          z: base.z,
+        };
+      }
+
+      if (mode === 0 || (mode === 2 && transition > 0.65)) {
+        ctx.strokeStyle = "rgba(115,151,255,.10)";
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(124,153,255,.13)";
+        ctx.lineWidth = 0.65;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, radius, radius * 0.34, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, radius * 0.66, radius, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      if (mode === 0 || transition < 0.8) {
+        routes.forEach(([from, to], i) => {
+          const a = projected[Math.floor(from * (count - 1))];
+          const b = projected[Math.floor(to * (count - 1))];
+          if (a.z < -0.18 || b.z < -0.18) return;
+          const pa = activeSet[Math.floor(from * (count - 1))];
+          const pb = activeSet[Math.floor(to * (count - 1))];
+          const mx = pa.x + pb.x;
+          const my = pa.y + pb.y;
+          const mz = pa.z + pb.z;
+          const ml = Math.hypot(mx, my, mz) || 1;
+          const lift = 1.10 + (i % 4) * 0.045;
+          const control = project({
+            x: (mx / ml) * lift,
+            y: (my / ml) * lift,
+            z: (mz / ml) * lift,
+          }, radius, cx, cy);
+          const color = i % 9 === 0
+            ? "rgba(255,91,77,.82)"
+            : i % 5 === 0 ? "rgba(255,157,75,.82)" : "rgba(93,139,255,.62)";
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.quadraticCurveTo(control.x, control.y, b.x, b.y);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = i % 9 === 0 || i % 5 === 0 ? 1.15 : 0.95;
+          ctx.stroke();
+          const t = reduced ? 0.55 : (time * 0.00034 + i * 0.13) % 1;
+          const px = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * control.x + t * t * b.x;
+          const py = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * control.y + t * t * b.y;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = i % 9 === 0 ? "#ff6256" : i % 5 === 0 ? "#ffad63" : "#9eb5ff";
+          ctx.fill();
+        });
+      } else {
+        // Sparse connections reveal a neural-network structure in the transformed field.
+        ctx.lineWidth = 0.7;
+        links.forEach(([from, to], i) => {
+          const a = projected[from];
+          const b = projected[to];
+          if (a.z < -0.12 || b.z < -0.12) return;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = i % 11 === 0
+            ? "rgba(255,157,95,.38)"
+            : "rgba(110,151,255,.20)";
+          ctx.stroke();
+        });
+      }
+
+      for (let i = 0; i < count; i++) {
+        const p = projected[i];
+        if (p.z < -0.12) continue;
+        const dx = pointer.x - p.x;
+        const dy = pointer.y - p.y;
+        const near = pointer.active && dx * dx + dy * dy < 28 * 28;
+        const alpha = 0.25 + Math.max(0, p.z) * 0.68;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, near ? 2.2 : 0.8 + Math.max(0, p.z) * 0.75, 0, Math.PI * 2);
+        ctx.fillStyle = near ? "#fff" : "rgba(139,169,255," + alpha + ")";
+        ctx.fill();
+      }
+
+      // Click ripple expands through the particle field and fades smoothly.
+      if (ripple) {
+        const age = (time - ripple.start) / 1000;
+        if (age > 1.15) {
+          ripple = null;
+        } else {
+          const progress = age / 1.15;
+          const ring = progress * Math.max(width, height) * 0.52;
+          ctx.beginPath();
+          ctx.arc(ripple.x, ripple.y, ring, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(151,181,255," + ((1 - progress) * 0.52) + ")";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+      }
+
+      if (!reduced) frame = requestAnimationFrame(draw);
     };
-    const up=()=>{dragging=false;};
-    const leave=()=>{pointer={x:-1000,y:-1000};dragging=false;};
-    canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);
-    canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);canvas.addEventListener("pointerleave",leave);
-    if(reduced)draw(0);else frame=requestAnimationFrame(draw);
-    return ()=>{cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("pointerleave",leave);};
-  },[]);
-  return <div className="digital-globe" aria-label="Interactive particle globe showing global network routes">
-    <canvas ref={canvasRef} aria-hidden="true" />
-  </div>;
+
+    const down = (e: PointerEvent) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    };
+    const move = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+      if (dragging) {
+        rotation += (e.clientX - lastX) * 0.008;
+        tilt = Math.max(-0.7, Math.min(0.7, tilt + (e.clientY - lastY) * 0.004));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }
+    };
+    const up = () => { dragging = false; };
+    const click = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      ripple = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        start: performance.now(),
+      };
+    };
+    const leave = () => {
+      pointer.active = false;
+      pointer.x = -1000;
+      pointer.y = -1000;
+      dragging = false;
+    };
+
+    canvas.addEventListener("pointerdown", down);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerup", up);
+    canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("pointerleave", leave);
+    canvas.addEventListener("click", click);
+    if (reduced) draw(0);
+    else frame = requestAnimationFrame(draw);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("pointercancel", up);
+      canvas.removeEventListener("pointerleave", leave);
+      canvas.removeEventListener("click", click);
+    };
+  }, []);
+
+  return (
+    <div className="digital-globe" aria-label="Interactive particle globe, neural network and data-flow visual">
+      <canvas ref={canvasRef} aria-hidden="true" />
+    </div>
+  );
 }
 
 function SectionIntro({
