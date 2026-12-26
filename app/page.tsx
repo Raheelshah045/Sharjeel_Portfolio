@@ -222,7 +222,6 @@ function DigitalGlobe() {
       });
 
       // Microchip: central silicon die surrounded by four pin banks and traces.
-      const chipPhase = (i % 4) / 4;
       const chipStep = Math.floor(i / 4) % 19;
       const chipT = (chipStep / 18) * 2 - 1;
       const chipSide = Math.floor(i / 4) % 4;
