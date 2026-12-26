@@ -384,16 +384,19 @@ function DigitalGlobe() {
         const dx = base.x + offsetsX[i] - pointer.x;
         const dy = base.y + offsetsY[i] - pointer.y;
         const distanceSq = dx * dx + dy * dy;
-        const reach = mobile ? 85 : 125;
+        // A wider, stronger cursor field makes the particle surface visibly bend
+        // around the pointer, while the softer spring lets the deformation breathe.
+        const reach = mobile ? 135 : 185;
         if (pointer.active && distanceSq < reach * reach) {
           const distance = Math.sqrt(distanceSq) || 1;
-          const force = (1 - distance / reach) * (mobile ? 95 : 145);
-          velocityX[i] += (dx / distance) * force * delta * 9;
-          velocityY[i] += (dy / distance) * force * delta * 9;
+          const influence = 1 - distance / reach;
+          const force = Math.pow(influence, 0.85) * (mobile ? 165 : 225);
+          velocityX[i] += (dx / distance) * force * delta * 10;
+          velocityY[i] += (dy / distance) * force * delta * 10;
         }
-        velocityX[i] += -offsetsX[i] * 23 * delta;
-        velocityY[i] += -offsetsY[i] * 23 * delta;
-        const damping = Math.exp(-8.5 * delta);
+        velocityX[i] += -offsetsX[i] * 18 * delta;
+        velocityY[i] += -offsetsY[i] * 18 * delta;
+        const damping = Math.exp(-7.2 * delta);
         velocityX[i] *= damping;
         velocityY[i] *= damping;
         offsetsX[i] += velocityX[i] * delta;
