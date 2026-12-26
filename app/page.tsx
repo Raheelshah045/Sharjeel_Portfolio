@@ -292,6 +292,23 @@ export default function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://sharjeeljamal.vercel.app/#webpage",
+            name: "Sharjeel Jamal — IT Product Support & Operations",
+            description:
+              "The professional portfolio of Sharjeel Jamal, covering IT product support, enterprise technology, field operations and technical support.",
+            url: "https://sharjeeljamal.vercel.app/",
+            inLanguage: "en-PK",
+            isPartOf: { "@id": "https://sharjeeljamal.vercel.app/#website" },
+            about: { "@id": "https://sharjeeljamal.vercel.app/#person" },
+          }),
+        }}
+      />
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <a className="brand" href="/" onClick={closeMenu} aria-label="Sharjeel Jamal home">
