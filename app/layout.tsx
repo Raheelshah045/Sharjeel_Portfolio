@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   description:
     "The professional portfolio of Sharjeel Jamal — IT Product Support Specialist with experience in enterprise support, field operations, system troubleshooting and technical leadership.",
   applicationName: "Sharjeel Jamal Portfolio",
+  authors: [{ name: "Sharjeel Jamal", url: siteUrl }],
+  creator: "Sharjeel Jamal",
+  keywords: ["Sharjeel Jamal", "IT Product Support Specialist", "Technical Support Engineer", "Enterprise IT Support", "Field Operations Engineer", "Karachi Pakistan"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
