@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SEOPage, BreadcrumbSchema } from "../components/SEOPage";
 
 export const metadata: Metadata = {
-  title: "Education & Certifications | Sharjeel Jamal",
+  title: "Education & Certifications",
   description: "View Sharjeel Jamal’s academic background and additional learning, including a BS Mechanical degree, Islamic Studies and DigiSkills training.",
   alternates: { canonical: "/education" },
   openGraph: { title: "Education & Certifications | Sharjeel Jamal", description: "Academic background and additional learning.", url: "/education", type: "website" },
