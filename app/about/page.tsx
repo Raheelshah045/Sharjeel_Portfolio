@@ -14,13 +14,14 @@ export default function AboutPage() {
     <SEOPage current="About" eyebrow="Profile · Approach · Background" title="About Sharjeel Jamal" intro="An IT product support professional focused on helping people and organisations get dependable results from the technology they use.">
       <section className="seo-prose">
         <h2>Support starts with understanding.</h2>
-        <p>My work sits at the intersection of technology, operations and the people who rely on business systems every day. I approach support by understanding the issue, identifying practical next steps and communicating clearly throughout the process.</p>
-        <p>My professional experience includes IT product support, support engineering and field operations. These roles have given me exposure to both day-to-day user needs and the technical environments behind deployed products.</p>
+        <p>I’m an IT product support professional based in Karachi, Pakistan. My career has moved through IT assistance, field operations, support engineering and product support — giving me experience with technology both at the user level and in deployed environments.</p>
+        <p>At Wavetec, my roles included Field Operations Engineer and Team Lead Support Engineer. My current portfolio also lists IT Product Support Specialist at PsychPlus. Earlier, I worked as an IT Assistant at Razi Sons Pvt Ltd.</p>
+        <p>I’m interested in work where reliable technology, clear communication and practical problem-solving meet. I value support that helps people get back to work, not just close a ticket.</p>
         <h2>How I approach technical support</h2>
         <ul><li><strong>Understand:</strong> gather the context needed to identify the actual problem.</li><li><strong>Resolve:</strong> work through troubleshooting in a clear, structured way.</li><li><strong>Improve:</strong> share useful findings and help make future support more effective.</li></ul>
         <h2>Professional focus</h2>
-        <p>My areas of interest include enterprise IT support, product operations, technical troubleshooting, device support, field operations and customer communication.</p>
-        <p>Based in Karachi, Pakistan, I welcome conversations about IT support, product support and technical operations opportunities.</p>
+        <p>My listed areas of expertise include enterprise IT support, product support, troubleshooting, system configuration, cash deposit machines, SNBC devices, LAN networking, CCTV installation, hardware diagnostics and preventive maintenance. I also bring communication and office-productivity skills to support everyday work.</p>
+        <p>Explore my <a href="/experience">professional experience</a>, <a href="/expertise">skills and expertise</a>, and <a href="/education">education</a>. For professional opportunities, visit the <a href="/contact">contact page</a>.</p>
       </section>
     </SEOPage>
   </>;
