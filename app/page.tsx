@@ -167,8 +167,8 @@ const reveal = {
 };
 
 const heroRoles = [
-  "Customer Support Engineer",
   "IT Product Support Specialist",
+  "Customer Support Engineer",
   "Technical Support Engineer",
 ];
 
@@ -299,9 +299,9 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "@id": "https://sharjeeljamal.vercel.app/#webpage",
-            name: "Sharjeel Jamal — IT Product Support & Operations",
+            name: "Sharjeel Jamal | IT Product Support Specialist",
             description:
-              "The professional portfolio of Sharjeel Jamal, covering IT product support, enterprise technology, field operations and technical support.",
+              "Professional portfolio of Sharjeel Jamal, an IT Product Support Specialist in Karachi, Pakistan, with experience in enterprise IT support, product troubleshooting and field operations.",
             url: "https://sharjeeljamal.vercel.app/",
             inLanguage: "en-PK",
             isPartOf: { "@id": "https://sharjeeljamal.vercel.app/#website" },
@@ -361,7 +361,7 @@ export default function Home() {
             >
               <motion.div className="availability" variants={reveal}>
                 <span className="availability-dot" />
-                IT PRODUCT SUPPORT · KARACHI, PAKISTAN
+                IT PRODUCT SUPPORT SPECIALIST · KARACHI, PAKISTAN
               </motion.div>
               <motion.h1 variants={reveal}>
                 Sharjeel Jamal<span>.</span>
@@ -380,8 +380,7 @@ export default function Home() {
                 </AnimatePresence>
               </motion.div>
               <motion.p className="hero-description" variants={reveal}>
-                I&apos;m Sharjeel — an IT product support professional working across enterprise
-                technology, field operations and the people who depend on them.
+                I&apos;m Sharjeel, an IT Product Support Specialist in Karachi, Pakistan. I support enterprise products and technology through structured troubleshooting, clear communication and practical technical operations.
               </motion.p>
               <motion.div className="hero-actions" variants={reveal}>
                 <a className="button button-primary" href="#experience">
