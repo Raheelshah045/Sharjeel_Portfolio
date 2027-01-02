@@ -620,7 +620,7 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <a className="brand" href="/" onClick={closeMenu} aria-label="Sharjeel Jamal home">
-          <span className="brand-mark">SJ</span>
+          <Image className="brand-logo" src="/icon.svg" alt="Sharjeel Jamal logo" width={38} height={38} priority />
           <span className="brand-name">Sharjeel Jamal<span className="brand-dot">.</span></span>
         </a>
         <button
@@ -927,7 +927,7 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <a className="footer-brand" href="/">SJ<span>.</span></a>
+        <a className="footer-brand" href="/" aria-label="Sharjeel Jamal home"><Image src="/icon.svg" alt="Sharjeel Jamal logo" width={34} height={34} /></a>
         <p>© {new Date().getFullYear()} Sharjeel Jamal. Built with care.</p>
         <a className="back-top" href="/">Back to home <ChevronDown size={15} /></a>
       </footer>
