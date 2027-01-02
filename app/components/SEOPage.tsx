@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -29,7 +30,7 @@ export function SEOPage({
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="seo-header">
         <Link className="brand" href="/" aria-label="Sharjeel Jamal home">
-          <span className="brand-mark">SJ</span>
+          <Image className="brand-logo" src="/icon.svg" alt="Sharjeel Jamal logo" width={38} height={38} />
           <span className="brand-name">Sharjeel Jamal<span className="brand-dot">.</span></span>
         </Link>
         <nav className="seo-nav" aria-label="Main navigation">
@@ -77,7 +78,7 @@ export function SEOPage({
         </section>
       </main>
       <footer className="site-footer">
-        <Link className="footer-brand" href="/">SJ<span>.</span></Link>
+        <Link className="footer-brand" href="/" aria-label="Sharjeel Jamal home"><Image src="/icon.svg" alt="Sharjeel Jamal logo" width={34} height={34} /></Link>
         <p>© {new Date().getFullYear()} Sharjeel Jamal. Built with care.</p>
         <Link className="back-top" href="/">Back to home</Link>
       </footer>
