@@ -46,10 +46,7 @@ button { font: inherit; }
 .site-header .nav-link:hover, .site-header .nav-link.active { color: #fff; }
 .site-header .menu-toggle { color: #fff; }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
-.brand-mark {
-  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px;
-  background: var(--ink); color: white; font: 800 12px var(--font-display); letter-spacing: -.06em;
-}
+.brand-logo { width: 38px; height: 38px; object-fit: contain; display: block; border-radius: 10px; }
 .brand-name { font: 800 15px var(--font-display); letter-spacing: -.045em; }
 .brand-dot, .footer-brand span { color: var(--orange); }
 .nav-links { display: flex; align-items: center; gap: 34px; }
@@ -254,7 +251,8 @@ button { font: inherit; }
 .contact-location svg { color: #91a4ff; }
 
 .site-footer { min-height: 82px; padding: 18px max(5.5vw, calc((100vw - var(--wrap)) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #11151c; color: #8e96a2; }
-.footer-brand { color: white; font: 800 18px var(--font-display); letter-spacing: -.08em; }
+.footer-brand { display: inline-flex; align-items: center; line-height: 0; }
+.footer-brand img { width: 34px; height: 34px; object-fit: contain; display: block; border-radius: 9px; }
 .site-footer p { margin: 0; font-size: 10px; }
 .back-top { display: inline-flex; align-items: center; gap: 7px; color: #c0c5ce; font-size: 10px; font-weight: 700; }
 .back-top svg { transform: rotate(180deg); }
